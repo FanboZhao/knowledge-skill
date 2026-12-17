@@ -9,6 +9,7 @@ import sys
 
 sys.dont_write_bytecode = True
 
+from binding import bind, locate, unbind
 from notes import START, END, dump_entry, dump_topic, managed, parse_entry, parse_topic, replace_managed
 from vault import (CONFIG, HOME, PAGE, Vault, catalog, choose_root, initialize, link, read,
                    references, retarget_home, safe, save, unique_quote)
@@ -283,11 +284,16 @@ def execute(v, op, data):
 
 
 def run(args):
-    if args.action == "init":
-        require(args.vault, "初始化需要明确指定 --vault")
-    root = choose_root(args.vault)
-    if args.action == "init":
-        return initialize(root)
+    if args.action in ("init", "bind"):
+        require(args.vault and args.vault.strip(), "建库或绑定需要明确指定 --vault")
+        root = choose_root(args.vault)
+        return initialize(root) if args.action == "init" else bind(root)
+    if args.action == "unbind":
+        require(args.vault is None, "unbind 只解除用户默认设置，请勿指定 --vault")
+        return unbind()
+    root, scope, vault_id = locate(args.vault)
+    if args.action == "status":
+        return dict(scope=scope, path=str(root), vault_id=vault_id)
     if args.action == "query":
         return Vault(root).query(args.term)
     if args.action == "check":
@@ -297,18 +303,25 @@ def run(args):
     import fcntl
     with safe(root, CONFIG).open("rb") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        return execute(Vault(root), args.action, data)
+        vault = Vault(root)
+        require(vault.id == vault_id, "目标库已变化，请重新查询")
+        return execute(vault, args.action, data)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="本地个人知识库")
-    parser.add_argument("--vault", help="知识库根目录")
+    parser = argparse.ArgumentParser(description="本地个人知识库", allow_abbrev=False)
+    parser.add_argument("--version", action="version", version="knowledge 0.2.0")
+    parser.add_argument("--vault", action="append", help="知识库根目录")
     commands = parser.add_subparsers(dest="action", required=True)
-    for verb in ("init", "add", "update", "check"):
+    for verb in ("init", "bind", "status", "unbind", "add", "update", "check"):
         commands.add_parser(verb)
     commands.add_parser("query").add_argument("term", nargs="?", default="")
     try:
-        result = run(parser.parse_args())
+        args = parser.parse_args()
+        if args.vault:
+            require(len(args.vault) == 1, "每次操作只能指定一个 --vault")
+            args.vault = args.vault[0]
+        result = run(args)
     except (OSError, ValueError) as exc:
         result = dict(status="error", error=str(exc))
     print(json.dumps(result, ensure_ascii=False))

@@ -2,18 +2,31 @@
 
 使用 Python 3.10+，macOS 或 Linux，仅依赖标准库。下例的 `$KB` 指向本技能目录下的 `scripts/knowledge.py`，`$V` 为用户选定的库根目录。shell 变量只在各自进程内有效。脚本输出单个 JSON，错误、部分写入或结构检查有问题时退出码非零。读取返回的具体内容再做判断。
 
-## 定位与只读
+## 建库和默认设置
+
+每条命令独立使用。只执行用户要求的操作。已有库可直接绑定，建库不改变默认设置。
 
 ```sh
 python3 "$KB" --vault "$V" init
-python3 "$KB" --vault "$V" query
-python3 "$KB" --vault "$V" query '方向'
-python3 "$KB" --vault "$V" query K0001
-python3 "$KB" --vault "$V" query E0001
-python3 "$KB" --vault "$V" check
+python3 "$KB" --vault "$V" bind
+python3 "$KB" unbind
 ```
 
-仅 init 强制显式路径。当前项目就是用户绑定的库或仅有一个已绑定的直接子库时，其他命令可以省略 `--vault "$V"`。没有指定位置时，不跨项目搜索。遇到多个库只对用户指定的库操作。
+bind 将绝对路径和库 ID 写到用户的 `~/.config/knowledge-skill/config.json`。若设置了 XDG_CONFIG_HOME，使用该绝对目录代替 `~/.config`。unbind 只删除这份设置。不要把设置、笔记或当前项目中的路径写入 Skill。
+
+## 定位与只读
+
+```sh
+python3 "$KB" status
+python3 "$KB" query '方向'
+python3 "$KB" query K0001
+python3 "$KB" query E0001
+python3 "$KB" check
+```
+
+status 返回 path、vault_id 和 scope。用户明确选定的本次目录（explicit）优先，其次为默认库（global）。仅在未设默认时，才查当前目录和直接子目录中唯一的库（project）。找不到唯一目标时请用户指定。默认路径失效、库 ID 不符或设置损坏时停止，向用户说明具体原因。不要自动解绑、初始化或改用当前项目的库。
+
+在同一次操作中保持定位方式一致。示例默认省略路径。若用户指定本次目录，在每个子命令前加 `--vault "$V"`。写入前核对 query 与 status 的库 ID。写入遇到沙箱限制时，按客户端权限流程请求本次写入或提示将该库文件夹添加到项目，不关闭沙箱。
 
 query 返回 vault_id 和匹配的记录、主题列表。关键词按子串搜索，分别查同义词。同一编号的完整内容在 note，related_entries 列出对应主题下的记录或对本条记录的更正。更正可继续按编号追查。主题的 body 仅含可维护区，base 是整个文件的内容摘要。写入前取最新版本，不要自行计算摘要。check 的 issues 只涵盖结构与精确重复候选，语义由 Agent 判断。
 
@@ -22,7 +35,7 @@ query 返回 vault_id 和匹配的记录、主题列表。关键词按子串搜�
 add 和 update 从标准输入读一个 JSON 对象。用带引号的 here-document 或等效方式传递，确保文本不被 shell 执行。分隔符不能出现在输入中。替换示例中的值，不能直接提交示例。
 
 ```sh
-python3 "$KB" --vault "$V" add <<'KNOWLEDGE_INPUT'
+python3 "$KB" add <<'KNOWLEDGE_INPUT'
 {
   "vault_id": "使用 query 返回值",
   "author": "self",
