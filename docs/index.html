@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="点选收录、更正和回查，看看 Knowledge Skill 如何把你在 Codex 里说的话整理成可追溯的 Markdown 笔记。">
+  <title>Knowledge Skill · 交互演示</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 80 80" aria-hidden="true">
+          <rect width="80" height="80" rx="18" fill="#0d282f"/>
+          <g transform="translate(8 8)">
+            <path d="M8 18 32 6l24 12-24 12Z" fill="#85efcf"/>
+            <path d="m8 31 24 12 24-12M8 44l24 12 11-5.5" fill="none" stroke="#85efcf" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="54" cy="45" r="5" fill="#ffc47d"/>
+          </g>
+        </svg>
+        Knowledge Skill
+      </div>
+      <nav aria-label="资源">
+        <a href="https://github.com/FanboZhao/knowledge-skill" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#out"/></svg></a>
+        <button class="install" id="guide">安装指南</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>从一句原话，到<span>一页知识</span>。</h1>
+        <p>点选步骤，看同一页笔记如何保留原话、更新判断。</p>
+      </div>
+      <div class="steps" role="group" aria-label="演示步骤">
+        <button aria-pressed="true"><b>1</b>收录</button>
+        <button aria-pressed="false"><b>2</b>更正</button>
+        <button aria-pressed="false"><b>3</b>回查</button>
+      </div>
+    </div>
+    <noscript>交互演示需要启用 JavaScript。也可以<a href="https://github.com/FanboZhao/knowledge-skill/blob/main/examples/Home.md">直接浏览示例笔记</a>。</noscript>
+    <section class="stage" aria-label="知识库演示">
+      <div class="conversation">
+        <div class="line">
+          <h2><svg class="icon"><path d="m4 5 7 7-7 7m9 0h7"/></svg>发给 Codex</h2>
+          <button class="quiet" data-copy="prompt"><svg class="icon"><use href="#copy"/></svg><span>复制指令</span></button>
+        </div>
+        <div class="prompt" id="prompt"><code>$knowledge</code> <span id="request"></span></div>
+        <p class="result" role="status"><svg class="icon"><use href="#check"/></svg><span id="result"></span></p>
+
+        <div class="graph">
+          <h3>笔记关联 <span>点击节点查看内容</span></h3>
+          <div class="links" role="group" aria-label="选择笔记">
+            <button id="first" data-note="first"><svg class="icon"><use href="#file"/></svg>原话 <small>E0001</small></button>
+            <button id="second" data-note="second"><svg class="icon"><use href="#file"/></svg>更正 <small>E0002</small></button>
+            <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="single" d="M0 50H100"/>
+              <path class="pair" d="M0 24C55 24 35 50 80 50H100M0 76C55 76 35 50 80 50"/>
+            </svg>
+            <button id="topic" data-note="topic"><svg class="icon"><use href="#book"/></svg>主题 <small>K0001</small></button>
+          </div>
+        </div>
+        <div class="controls line">
+          <button class="quiet" id="playback"><svg class="icon"><use href="#play"/></svg><span>自动播放</span></button>
+          <button class="next" id="next"><span></span><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+
+      <article aria-label="笔记预览">
+        <div class="line toolbar">
+          <h2><svg class="icon"><use href="#book"/></svg>MyKnowledge <span class="slash">/</span><span id="page"></span></h2>
+          <a id="source" href="https://github.com/FanboZhao/knowledge-skill/blob/main/examples/Home.md" target="_blank" rel="noopener">示例文件<svg class="icon"><use href="#out"/></svg></a>
+        </div>
+        <div id="paper" aria-live="polite" aria-atomic="true">
+          <div id="topicView">
+            <div class="eyebrow">K0001 <span>·</span> 室外泛化</div>
+            <h2>验证集表现更好，室外照片也会分得更准吗？</h2>
+            <h3>当前理解</h3>
+            <div class="fact"><strong>观察</strong><span>验证集准确率提高了两个百分点。</span><button class="cite" data-note="first">E0001</button></div>
+            <div class="fact"><strong id="label"></strong><span id="claim"></span><button id="cite" class="cite"></button></div>
+            <div class="detail">
+              <h3 id="detailTitle"></h3>
+              <p id="detailText"></p>
+              <button id="viewFirst" class="text-button" data-note="first">查看最初的原话 <svg class="icon"><use href="#arrow"/></svg></button>
+              <div id="history" hidden>
+                <button data-note="first"><b>E0001</b><span></span></button>
+                <button data-note="second"><b>E0002</b><span></span></button>
+              </div>
+            </div>
+          </div>
+          <div id="entryView" hidden>
+            <div class="eyebrow" id="entryId"></div>
+            <h2 id="entryTitle"></h2>
+            <h3>原文 <small>转录未核对</small></h3>
+            <blockquote id="raw"></blockquote>
+            <h3>当次整理 · Agent</h3>
+            <p id="summary"></p>
+            <button class="text-button" data-note="topic"><svg class="icon"><use href="#book"/></svg>返回主题页</button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <footer>
+      <span>虚构示例 · 仅在浏览器内回放，不调用模型或读写你的笔记。</span>
+      <a href="https://github.com/FanboZhao/knowledge-skill/blob/main/examples/Home.md" target="_blank" rel="noopener">浏览 Markdown 示例 <svg class="icon"><use href="#out"/></svg></a>
+    </footer>
+  </main>
+
+  <dialog aria-labelledby="guideTitle">
+    <div class="line">
+      <h2 id="guideTitle">在 Codex 里开始使用</h2>
+      <form method="dialog"><button aria-label="关闭安装指南">×</button></form>
+    </div>
+    <p>使用 macOS 或 Linux、Python 3.10+ 和可访问本地文件的 Codex。逐条发送下列消息。</p>
+    <ol>
+      <li>安装 Skill
+        <div><code id="installText">$skill-installer install https://github.com/FanboZhao/knowledge-skill/tree/v0.2.0/skills/knowledge</code><button data-copy="installText" aria-label="复制安装指令"><span>复制</span></button></div>
+      </li>
+      <li>在新会话里指定自己的私人文件夹
+        <div><code id="bindText">$knowledge 在 ~/Documents/MyKnowledge 创建个人知识库，并设为跨项目默认库。</code><button data-copy="bindText" aria-label="复制建库指令"><span>复制</span></button></div>
+      </li>
+      <li>把示例换成你自己的理解
+        <div><code id="captureText">$knowledge 记下我的理解。验证集准确率提高了两个百分点。我猜室外照片也会分得更准。</code><button data-copy="captureText" aria-label="复制收录指令"><span>复制</span></button></div>
+      </li>
+    </ol>
+    <a href="https://github.com/FanboZhao/knowledge-skill#readme" target="_blank" rel="noopener">查看跨项目与 Obsidian 用法 <svg class="icon"><use href="#out"/></svg></a>
+  </dialog>
+</body>
+</html>
