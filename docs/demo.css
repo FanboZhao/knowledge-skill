@@ -106,7 +106,7 @@ dialog p {margin-top: 12px; color: var(--muted)}
 dialog ol {padding-left: 20px}
 dialog li {margin-top: 16px; font-weight: 600}
 dialog li div {display: flex; gap: 12px; align-items: center; justify-content: space-between; background: #f0f6f3; padding: 12px; border-radius: 8px; margin-top: 6px}
-dialog code {font: 13px/1.7 var(--mono); overflow-wrap: anywhere; user-select: all}
+dialog code {font: 13px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: all}
 dialog li button {flex-shrink: 0; font-size: 13px; color: var(--green); padding: 6px}
 dialog button:hover {background: #d4eee4}
 dialog a {font-size: 14px; margin-top: 22px}

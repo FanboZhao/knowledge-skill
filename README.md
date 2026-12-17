@@ -2,7 +2,7 @@
   <img src="assets/hero.svg" width="100%" alt="Knowledge Skill for Codex" />
 </p>
 
-在 Codex 里说 `$knowledge 记下我上一段的理解`，就能把原话和整理稿存为本地 Markdown 笔记。换个项目也能继续补充、更正和回查。**只有你主动要求时才会保存。**
+用 `$knowledge` 保留原话，整理成可跨项目回查的本地 Markdown 笔记。**只记你指定的内容。**
 
 **[▶ 免安装体验收录与更正](https://zhaofanbo.com/knowledge-skill/)**　 · 　[浏览示例笔记](examples/Home.md)　 · 　[接入 Obsidian](#接入-obsidian)
 
@@ -13,7 +13,8 @@
 **1 · 安装 Skill**
 
 ```text
-$skill-installer install https://github.com/FanboZhao/knowledge-skill/tree/v0.2.0/skills/knowledge
+$skill-installer 请安装下面的 Skill
+https://github.com/FanboZhao/knowledge-skill/tree/v0.2.0/skills/knowledge
 ```
 
 **2 · 新开一个会话，选择私人文件夹**　可以替换下面的目录。
@@ -22,7 +23,7 @@ $skill-installer install https://github.com/FanboZhao/knowledge-skill/tree/v0.2.
 $knowledge 在 ~/Documents/MyKnowledge 创建个人知识库，并设为跨项目默认库。
 ```
 
-**3 · 记录自己的理解**　把“记下我的理解。”后面的示例换成你的原话。
+**3 · 存下第一条笔记**　把下面的实验例子换成你自己的理解。
 
 ```text
 $knowledge 记下我的理解。验证集准确率提高了两个百分点。我猜室外照片也会分得更准。
