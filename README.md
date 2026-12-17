@@ -2,7 +2,7 @@
   <img src="assets/hero.svg" width="100%" alt="Knowledge Skill for Codex" />
 </p>
 
-**Knowledge Skill 是一个帮你维护个人知识库的 Codex 技能，能保留你指定的原话，主动寻找新知识和旧笔记之间的联系。**
+**Knowledge Skill 是一款个人知识库技能，让 Codex 保留你指定的原话，主动发现新知识与旧笔记的联系。**
 
 [看互动演示 ↗](https://zhaofanbo.com/knowledge-skill/)　·　[安装](#安装)　·　[试一试](#试一试)　·　[接入 Obsidian](#接入-obsidian)
 
