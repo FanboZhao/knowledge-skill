@@ -1,176 +1,174 @@
 :root {
-  --ink: #132f32;
-  --green: #08705b;
-  --mint: #96efd1;
-  --muted: #58706e;
-  --line: #dbe5e1;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ink: #172f29;
+  --green: #17634f;
+  --soft: #4d6057;
+  --accent: #a34b23;
+  --line: #dedfd3;
+  --paper: #faf8ef;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  font: 17px/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--ink);
-  background: #f7f9f6;
+  background: var(--paper);
 }
 * {box-sizing: border-box}
+html {scroll-behavior: smooth}
 body, h1, h2, h3, p, blockquote {margin: 0}
-body {min-height: 100vh; background: radial-gradient(ellipse at 20% 62%, #e3f3ec, transparent 58%)}
-button, a {color: inherit; font: inherit; cursor: pointer; text-decoration: none}
-button {padding: 0; background: none; border: none; transition: background .15s, color .15s}
-button, a, .brand, .line, .steps, nav, .bar, .intro, footer, .line h2 {display: flex; align-items: center; gap: 8px}
-button, a {justify-content: center}
-a:hover, .text-button:hover {text-decoration: underline; text-underline-offset: 4px}
-button:focus-visible, a:focus-visible {outline: 3px solid #e69738; outline-offset: 4px}
+button, a {color: inherit; font: inherit; text-decoration: none; cursor: pointer}
+button {padding: 0; background: none; border: none}
+button, .text-link, .entry-title, .note-label {display: inline-flex; align-items: center; justify-content: center; gap: 8px}
+button, .primary, a {transition: color .16s, background .16s, transform .16s}
 button:active {transform: translateY(1px)}
+:focus-visible {outline: 3px solid #d17729; outline-offset: 4px}
+a:hover, summary:hover {color: var(--green); text-decoration: underline; text-underline-offset: 5px}
+h1, h2 {font-family: var(--serif); font-weight: 700; line-height: 1.35; text-wrap: balance}
+h2 {font-size: clamp(27px, 3vw, 38px)}
+code {font: 500 .92em/1.6 "SFMono-Regular", Consolas, monospace; color: var(--green)}
 .symbols {position: absolute; width: 0; height: 0}
-.icon {width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none}
-.wrap {width: min(1120px, 92%); margin: auto}
-header {background: #ffffffc9; border-bottom: 1px solid var(--line)}
-.line, .bar, .intro, footer {justify-content: space-between}
-.bar {height: 74px}
-.brand {font: 700 21px/1.1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.65px; gap: 12px}
-nav {gap: 28px; font-size: 14px; font-weight: 600}
-.install {background: var(--ink); color: white; padding: 9px 20px; border-radius: 10px}
-.install:hover {background: var(--green)}
-.intro {margin: clamp(28px, 5.3vh, 65px) 0 28px}
-h1 {font-size: clamp(30px, 3.4vw, 46px); line-height: 1.3; letter-spacing: -.04em; font-weight: 650}
-h1 span {color: var(--green); position: relative; white-space: nowrap}
-h1 span::after {content: ""; display: block; height: 8px; border-top: 3px solid #62c9ab; position: absolute; bottom: -10px; left: 0; right: 0; border-radius: 50%; transform: rotate(-2deg)}
-.intro p {margin-top: 10px; color: var(--muted)}
-.steps {gap: 4px; background: #e7efeb; border: 1px solid #dce6e1; border-radius: 16px; padding: 5px}
-.steps button {font-size: 15px; font-weight: 600; color: #536966; padding: 10px 20px; border-radius: 11px}
-.steps b {font-family: var(--mono); display: grid; place-items: center; border-radius: 50%; font-size: 12px; width: 21px; height: 21px; background: #d5e3de}
-.steps button:hover {color: var(--green)}
-.steps [aria-pressed=true] {background: white; box-shadow: 0 2px 6px #082e2412; color: var(--green)}
-.steps [aria-pressed=true] b {background: var(--green); color: white}
+.icon {width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none}
+.wrap {width: min(1110px, 88%); margin: auto}
+.narrow {width: min(770px, 88%); margin: auto}
+header, footer, .actions, .dialog-title {display: flex; align-items: center; justify-content: space-between; gap: 16px}
+header {padding: 22px 0; border-bottom: 1px solid var(--line)}
+.brand, nav, .choices {display: flex; gap: 11px; align-items: center}
+.brand {font: 700 22px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.7px}
+nav {gap: 32px; font-size: 15px; font-weight: 500}
+.primary {background: #154f41; color: white; border-radius: 50px; font-weight: 550; padding: 10px 21px; font-size: 15px; gap: 12px}
+.primary:hover {background: #0c392f}
+.primary .icon {width: 18px; height: 18px}
 
-.stage {display: grid; grid-template-columns: 43% 57%; border-radius: 22px; overflow: hidden; background: white; box-shadow: 0 18px 55px -23px #1e504c40, 0 0 0 1px #12332b14}
-.conversation {
-  padding: 28px clamp(24px, 2.8vw, 36px) 30px; color: #f5fffa;
-  background: radial-gradient(circle at 1px 1px, #81d1be15 1px, transparent 1.4px) 0 0 / 20px 20px,
-              radial-gradient(ellipse at 100% 65%, #13504c 0, transparent 68%), #0b272e;
-  display: flex; flex-direction: column;
-}
-.line h2, .graph h3, #paper h3 {font-size: 15px; font-weight: 600}
-.conversation h2 .icon {color: var(--mint); width: 20px; height: 20px}
-.quiet {font-size: 13px; color: #c2dbd7; padding: 5px 2px}
-.quiet:hover {color: var(--mint)}
-.quiet .icon, .toolbar a .icon, footer a .icon {width: 16px; height: 16px}
-.prompt {margin: 20px 0 14px; padding: 18px 20px; border-radius: 4px 15px 15px; border: 1px solid #5f99964d; color: #fbfffc; background: #ffffff0e; font-size: 17px; line-height: 1.85; min-height: 132px}
-.prompt code {font: 600 16px var(--mono); color: var(--mint)}
-.result {display: flex; gap: 8px; align-items: baseline; font-size: 14px; color: #cbe4df}
-.result .icon {align-self: flex-start; background: var(--mint); color: #083c37; padding: 2px; stroke-width: 3; border-radius: 50%; margin-top: 3px}
-.graph {margin: auto 0; padding: 28px 0 20px}
-.graph h3 {display: flex; align-items: baseline; gap: 14px}
-.graph h3 span {color: #a4c5bf; font-size: 12px; font-weight: 400}
-.links {display: grid; grid-template-columns: 38% 24% 38%; grid-template-rows: 1fr 1fr; height: 110px; margin-top: 8px; align-items: center}
-.links button {background: #183e43; border-radius: 9px; padding: 8px 4px; font-size: 14px; font-weight: 500; border: 1px solid #547475}
-.links button:hover, .links [aria-pressed=true] {color: var(--mint); border-color: var(--mint); background: #194e49}
-.links small {font: 12px var(--mono); color: #b9d6ce}
-.links [aria-pressed=true] small {color: inherit}
-#second {grid-row: 2}
-#topic {grid-column: 3; grid-row: 1/3}
-.wires {width: 100%; height: 100%; fill: none; stroke: #84cfba; stroke-width: 1.6; grid-column: 2; grid-row: 1/3}
-.single, .initial #second, .initial .pair {display: none}
-.initial .single {display: initial}
-.initial #first {grid-row: 1/3}
-.controls {padding-top: 20px; border-top: 1px solid #ffffff20}
-.next {padding: 11px 18px; gap: 14px; color: #0a3936; background: var(--mint); font-size: 15px; font-weight: 600; border-radius: 10px}
-.next:hover {background: #c1f8e6}
+/* The first thing visitors see is a question they could ask their notes. */
+.hero {display: grid; grid-template-columns: 46% 48%; gap: 6%; align-items: center; padding: clamp(72px, 11vh, 128px) 0 clamp(74px, 11vh, 126px)}
+h1 {font-size: clamp(40px, 4.65vw, 62px); letter-spacing: -.045em; line-height: 1.28}
+h1 em {font-style: normal; color: var(--green); position: relative; white-space: nowrap}
+h1 em svg {position: absolute; left: 0; bottom: -7px; width: 84%; height: 15px}
+.intro > p:first-of-type {max-width: 25em; margin: 30px 0 32px; color: #40534c; font-size: clamp(16px, 1.42vw, 19px)}
+.pick {font-size: 14px; font-weight: 600; margin-bottom: 10px}
+.choices {gap: 10px}
+.choices button {border: 1px solid #cfd5c8; border-radius: 24px; padding: 8px 18px; font-size: 16px; white-space: nowrap; background: #fffef9}
+.choices button:hover {border-color: #397362}
+.choices [aria-pressed=true] {background: #d7eee2; color: #0a5743; border-color: #347a64; font-weight: 600}
+.paper-wrap {position: relative; isolation: isolate; margin: 6px 12px 0 0}
+.paper-wrap::before, .paper-wrap::after {content: ""; position: absolute; inset: 0; border-radius: 14px; border: 1px solid #6b83784a; z-index: -1}
+.paper-wrap::before {background: #83b49b; transform: rotate(3.2deg) translate(7px, 8px); box-shadow: 1px 18px 34px -15px #3e503a40}
+.paper-wrap::after {background: #fff7da; transform: rotate(1.4deg) translate(4px, 5px)}
+.paper {position: relative; padding: 40px 8% 32px 12%; border: 1px solid #dfdfd0; border-radius: 13px;
+  background: linear-gradient(90deg, transparent 8%, #d68e7340 8%, #d68e7340 calc(8% + 1px), transparent calc(8% + 1px)), #fffefa;
+  box-shadow: 0 6px 18px -8px #364b4036}
+.paper::before {content: ""; position: absolute; top: 26px; bottom: 24px; width: 16px; left: calc(4% - 8px); background: radial-gradient(circle, #ddd9c9 3px, #bfbdae 4px, transparent 4.5px) center top / 16px 38px repeat-y}
+.paper::after {content: ""; position: absolute; top: -13px; left: 28%; width: 105px; height: 27px; background: repeating-linear-gradient(45deg, #f5cf80aa 0 6px, #ffde9caa 6px 12px); transform: rotate(-5deg)}
+.sketch {position: absolute; width: 32%; top: -53px; right: -20px; transform: rotate(6deg)}
+.when {color: var(--accent); font-size: 15px; font-weight: 600}
+.paper h2 {font-size: clamp(24px, 2.28vw, 30px); line-height: 1.46; margin: 14px 0 20px; min-height: 2.92em; white-space: pre-line}
+.note-label {color: var(--green); border-top: 1px dashed #c5d1c6; display: flex; justify-content: flex-start; padding-top: 20px; font-size: 15px; font-weight: 600}
+.answer {font-size: clamp(17px, 1.45vw, 20px); line-height: 1.8; min-height: 5.4em; margin: 8px 0 20px}
+mark {color: inherit; background: linear-gradient(transparent 52%, #ffe49d 52% 95%, transparent 95%); font-weight: 600}
+.text-link {font-size: 15px; font-weight: 600; color: var(--green)}
+.text-link .icon {width: 17px; height: 17px}
 
-article {background: #fff; scroll-margin-top: 12px}
-.toolbar {padding: 18px clamp(24px, 3.2vw, 44px); border-bottom: 1px solid #e6edeb; background: #fcfdfc}
-.toolbar h2 {color: #465e5c; font-size: 14px}
-.toolbar h2 .icon, .toolbar a, footer a, dialog a, .text-button {color: var(--green)}
-.toolbar a, footer a {font-size: 13px; gap: 4px; font-weight: 500}
-.slash {color: #afc2bd; margin: 0 2px}
-#paper {padding: 30px clamp(24px, 3.2vw, 44px) 34px}
-.eyebrow {font: 500 13px var(--mono); color: var(--green); letter-spacing: .025em}
-#paper h2 {font-size: clamp(22px, 2.12vw, 29px); line-height: 1.45; font-weight: 650; letter-spacing: -.025em; margin: 9px 0 20px; text-wrap: balance}
-#paper h3 {margin-bottom: 10px}
-.fact {display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; margin: 12px 0; font-size: 16px}
-.fact strong {border-radius: 6px; padding: 2px 9px; font-size: 13px; font-weight: 600; background: #e1f6ec; color: #00654e}
-#label {background: #edf0f8; color: #46537c}
-.initial #label {background: #fff0d9; color: #925314}
-.cite {font: 13px var(--mono); color: var(--green); padding: 3px 6px; border: 1px solid #cfe2db; border-radius: 5px}
-.cite:hover {background: #ddf7ec}
-.detail {border-top: 1px solid #e2ebe8; margin-top: 24px; padding-top: 20px}
-#paper p, blockquote {font-size: 15px; line-height: 1.8; color: #475e5b}
-.text-button {margin-top: 14px; font-size: 14px; font-weight: 600}
-#paper small {color: var(--muted); font-weight: normal; margin-left: 8px}
-blockquote {border-left: 3px solid #45af94; margin-bottom: 24px; padding: 14px 18px; background: #f2f9f6}
-footer {font-size: 13px; color: var(--muted); padding: 22px 0 34px}
+#story {background: #fffefa; border-block: 1px solid var(--line); padding: 72px 0}
+#story h2 + p {color: var(--soft); margin-top: 15px}
+.messages {margin: 38px 0 20px; list-style: none; padding: 0; counter-reset: step}
+.messages li, .ask {position: relative; padding-left: 48px}
+.messages li {padding-bottom: 26px; counter-increment: step}
+.messages li::before, .ask::before {content: counter(step); background: #dff0e6; color: var(--green); display: grid; place-items: center; position: absolute; left: 0; top: 0; border-radius: 50%; width: 30px; height: 30px; font-weight: 600; font-size: 15px}
+.messages li::after {content: ""; position: absolute; left: 14px; top: 37px; bottom: 6px; border-left: 2px dotted #bacfc2}
+.messages li:last-child {padding-bottom: 0}
+.ask::before {content: "3"}
+h3 {font-size: 18px; line-height: 30px; font-weight: 600}
+.messages p, .ask p:first-of-type {margin-top: 12px; background: #f1f4ed; border-radius: 4px 16px 16px 16px; padding: 15px 21px}
+.entry {padding: 22px; margin: 0 0 32px 48px; background: #fff8e3; border-radius: 14px}
+.entry-title {color: #754824; font-size: 15px; display: flex; justify-content: start}
+.entry p, .reply {font-size: 16px; line-height: 1.8; margin: 10px 0}
+.entry summary {font-weight: 600; font-size: 14px; padding-top: 5px; color: var(--green)}
+blockquote {border-left: 2px solid #d2a165; font-size: 16px; padding-left: 15px; margin: 12px 0}
+small, .fine {font-size: 14px; color: var(--soft)}
+.reply {padding: 4px 0}
+.reply strong {display: block; color: var(--green); font-size: 15px; margin-bottom: 4px}
+.actions {margin: 28px 0 14px 48px; justify-content: flex-start; gap: 28px}
+.actions + p {padding-left: 48px}
+#faq {padding: 64px 0 72px}
+#faq h2 {margin-bottom: 26px}
+#faq details {border-top: 1px solid #d7d9cb}
+#faq details:last-child {border-bottom: 1px solid #d7d9cb}
+summary {cursor: pointer; font-weight: 550}
+#faq summary {list-style: none; padding: 17px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px}
+#faq summary::-webkit-details-marker {display: none}
+#faq summary::after {content: "+"; color: var(--green); font: 22px/1.5 var(--serif)}
+#faq [open] summary::after {content: "−"}
+#faq details p {color: var(--soft); font-size: 16px; margin: 0 30px 20px 0}
+footer {padding: 24px 0; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px}
+footer span {font-weight: 650}
+dialog {width: min(580px, 94vw); border: none; border-radius: 20px; padding: 30px; color: var(--ink); background: #fffefa; font-size: 15px}
+dialog::backdrop {background: #0b2922a3}
+dialog h2 {font-size: 27px}
+dialog form button {font-size: 25px; width: 36px}
+dialog p {margin-top: 10px; color: var(--soft)}
+dialog ol {padding-left: 24px}
+dialog li {font-weight: 600; margin: 16px 0}
+dialog li div {display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 12px; border-radius: 9px; background: #edf3eb}
+dialog code {font-size: 13px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; user-select: all}
+dialog li button {font-size: 13px; color: var(--green); padding: 6px; flex-shrink: 0}
+dialog .text-link {margin-top: 15px}
 
-dialog {border: none; border-radius: 20px; width: min(560px, 94vw); padding: 28px; font-size: 15px; color: var(--ink)}
-dialog::backdrop {background: #041d24a3}
-dialog .line h2 {font-size: 21px}
-dialog form button {font-size: 25px; width: 38px; border-radius: 9px}
-dialog p {margin-top: 12px; color: var(--muted)}
-dialog ol {padding-left: 20px}
-dialog li {margin-top: 16px; font-weight: 600}
-dialog li div {display: flex; gap: 12px; align-items: center; justify-content: space-between; background: #f0f6f3; padding: 12px; border-radius: 8px; margin-top: 6px}
-dialog code {font: 13px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: all}
-dialog li button {flex-shrink: 0; font-size: 13px; color: var(--green); padding: 6px}
-dialog button:hover {background: #d4eee4}
-dialog a {font-size: 14px; margin-top: 22px}
-#history button {width: 100%; margin-top: 9px; padding: 8px 12px; text-align: left; border-radius: 8px; gap: 12px; justify-content: flex-start; align-items: baseline; background: #eff7f4; font-size: 14px}
-#history button:hover {background: #def2ea}
-#history b {font: 13px var(--mono); color: var(--green)}
-[hidden] {display: none !important}
-@media (min-width: 801px) and (max-height: 820px) {
-  .bar {height: 62px}
-  .intro {margin: 22px 0}
-  h1 {font-size: 36px}
-  .intro p {margin-top: 6px; font-size: 15px}
-  .conversation {padding-block: 22px}
-  .prompt {min-height: 102px; padding-block: 14px; margin-block: 14px}
-  .graph {padding: 18px 0 12px}
-  .controls {padding-top: 16px}
-  #paper {padding-block: 22px}
-  #paper h2 {font-size: 24px; margin-block: 8px 14px}
-  .detail {margin-top: 18px; padding-top: 15px}
-  footer {padding-block: 15px}
+@media (max-width: 1000px) {
+  .wrap {width: 90%}
+  .choices button {font-size: 15px; padding: 8px 12px}
+  .choices {gap: 7px}
+  .intro > p:first-of-type {margin: 24px 0}
+  .paper {padding-block: 28px}
+  .sketch {top: -34px; right: -12px}
 }
-@media (max-width: 950px) {
-  .steps button {padding-inline: 13px}
-  .links {grid-template-columns: 42% 16% 42%}
-  .links button {gap: 5px}
-  .links .icon {display: none}
-  .fact {gap: 8px; font-size: 15px}
-}
-@media (max-width: 800px) {
-  .wrap {width: min(94%, 620px)}
-  .bar {height: 62px}
-  .brand {font-size: 18px; gap: 8px}
-  .brand svg {width: 31px; height: 31px}
-  nav {gap: 12px; font-size: 13px}
-  .install {padding: 7px 12px}
-  .intro {flex-direction: column; align-items: stretch; gap: 20px; margin: 26px 0 16px}
-  .intro p {font-size: 14px}
-  .steps button {flex: 1; padding: 8px 0}
-  .stage {grid-template-columns: 100%; border-radius: 16px}
-  .conversation {padding: 16px 20px}
-  .prompt {margin: 12px 0; padding: 12px 16px; min-height: 0; font-size: 16px}
-  .graph {padding: 18px 0 12px}
-  .links {height: 94px}
-  .initial .links {height: 52px}
-  .links .icon {display: block}
-  .controls {padding-top: 14px}
-  .next {font-size: 14px; padding: 9px 15px}
-  .toolbar {padding: 15px 20px}
-  #paper {padding: 20px}
-  .fact {font-size: 14px}
-  .fact strong {padding-inline: 6px}
-  .cite {font-size: 12px}
-  footer {flex-direction: column; align-items: start; font-size: 12px}
-}
-@media (max-width: 450px) {
+@media (max-width: 830px) {
+  .wrap, .narrow {width: min(89%, 590px)}
   nav a {display: none}
-  .wrap {width: 92%}
-  h1 {font-size: 7.4vw}
-  .intro p {font-size: 13px}
-  .links .icon {display: none}
-  .toolbar h2, .toolbar a {font-size: 12px; gap: 4px}
-  .toolbar, .conversation, #paper {padding-inline: 16px}
-  dialog {padding: 18px}
+  header {padding: 16px 0}
+  .hero {grid-template-columns: 1fr; gap: 55px; padding: 42px 0 62px}
+  .intro > p:first-of-type {max-width: none}
+  h1 {font-size: clamp(35px, 8.8vw, 48px)}
+  .paper-wrap {margin: 0 6px 0 0}
+  .paper h2, .answer {min-height: 0}
+  .sketch {width: min(32%, 140px); top: -41px}
+  #story, #faq {padding: 44px 0}
+}
+@media (max-width: 520px) {
+  :root {font-size: 16px}
+  .brand {font-size: 18px; gap: 7px}
+  .brand svg {width: 30px; height: 30px}
+  nav .primary {font-size: 14px; padding: 7px 14px}
+  nav .icon {display: none}
+  .hero {padding-top: 28px; gap: 44px}
+  .intro > p:first-of-type {margin: 18px 0; line-height: 1.7}
+  .pick {margin-bottom: 8px}
+  .choices {justify-content: space-between}
+  .choices button {padding: 8px 10px; font-size: 14px; flex-grow: 1; gap: 6px}
+  .choices .icon {width: 17px}
+  .paper {padding-block: 26px 20px}
+  .paper h2 {font-size: 22px; margin: 10px 0 14px}
+  .when, .note-label {font-size: 14px}
+  .note-label {padding-top: 14px}
+  .answer {margin-bottom: 12px}
+  .messages li, .ask {padding-left: 35px}
+  .messages li::before, .ask::before {width: 26px; height: 26px; top: 2px}
+  .messages li::after {left: 12px}
+  h3 {font-size: 16px}
+  .messages p, .ask p:first-of-type, .entry {padding: 13px 15px}
+  .entry {margin-left: 0}
+  .actions {margin-left: 0; gap: 16px; flex-wrap: wrap}
+  .actions + p {padding-left: 0}
+  .entry-title {font-size: 14px; flex-wrap: wrap; justify-content: start; gap: 4px}
+  .actions .primary {font-size: 14px; padding: 10px 16px}
+  .actions .text-link {font-size: 14px}
+  footer {font-size: 12px}
+  dialog {padding: 20px}
+}
+@media (max-width: 365px) {
+  .choices .icon {display: none}
+  .brand {font-size: 16px}
+  header {gap: 5px}
+  .paper h2 {font-size: 20px}
+  .sketch {width: 29%; top: -31px}
 }
 @media (prefers-reduced-motion: reduce) {
-  button {transition: none}
+  html {scroll-behavior: auto}
+  button, a {transition: none}
 }

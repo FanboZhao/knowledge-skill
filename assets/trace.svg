@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 456" width="1240" height="456" role="img" aria-labelledby="title desc">
-  <title id="title">两次表达，一页主题</title>
-  <desc id="desc">原话 E0001 和更正 E0002 都保留。主题 K0001 引用第一条的观察和第二条的更正。验证集准确率提高两个百分点，室外效果未知。</desc>
+  <title id="title">两次冲咖啡的笔记</title>
+  <desc id="desc">两次冲咖啡都用了 15 克粉。第一次配 250 克水，感觉偏淡。后来用 220 克水，更合口味。</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="11" cy="11" r="1.3" fill="#bad4cc" opacity=".5"/>
@@ -26,28 +26,22 @@
   </g>
   <rect x="684" y="36" width="522" height="384" rx="18" fill="url(#bg)"/>
   <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" fill="#142e33">
-    <g font-size="22" font-weight="600" fill="#0b705d">
-      <text x="64" y="82">第一次 · 记下原话</text>
-      <text x="64" y="290">后来 · 更正猜测</text>
-      <text x="718" y="86" fill="#95ebcb">当前主题 · 室外泛化</text>
+    <g font-size="23" font-weight="600" fill="#0b705d">
+      <text x="64" y="82">第一次，你记下</text>
+      <text x="64" y="290">后来，你又补充</text>
+      <text x="718" y="90" fill="#95ebcb">一个月后，你问</text>
     </g>
-    <g font-family="Menlo, Consolas, monospace" font-size="22" text-anchor="end">
-      <text x="492" y="82" fill="#54766f">E0001</text>
-      <text x="492" y="290" fill="#54766f">E0002</text>
-      <text x="1172" y="86" fill="#95ebcb">K0001</text>
+    <text x="64" y="135">15 克咖啡粉加 250 克水，</text>
+    <text x="64" y="173">我觉得有点淡。</text>
+    <text x="64" y="342">今天还是 15 克咖啡粉，水减到</text>
+    <text x="64" y="380">220 克。这杯我很喜欢。</text>
+    <path d="M718 217H1172" stroke="#639691" opacity=".55"/>
+    <g fill="#fff" font-size="29" font-weight="600">
+      <text x="718" y="139">上次那杯好喝的咖啡，</text>
+      <text x="718" y="180">我是怎么冲的？</text>
     </g>
-    <text x="64" y="135">验证集准确率提高了两个百分点。</text>
-    <text x="64" y="173">我猜室外照片也会分得更准。</text>
-    <text x="64" y="342">我收回关于室外照片的猜测。</text>
-    <text x="64" y="380">室外数据还没测过。</text>
-    <path d="M718 112H1172M718 252H1172" stroke="#639691" opacity=".55"/>
-    <g font-size="22">
-      <text x="718" y="166" fill="#9deccf">保留观察 · E0001</text>
-      <text x="718" y="305" fill="#ffcc87">更新判断 · E0002</text>
-    </g>
-    <g fill="#fff" font-size="27" font-weight="600">
-      <text x="718" y="213">验证集准确率提高了两个百分点。</text>
-      <text x="718" y="352">室外效果未知，尚未测试。</text>
-    </g>
+    <text x="718" y="266" fill="#95ebcb" font-size="23">根据你的两次笔记</text>
+    <text x="718" y="314" fill="#fff">你喜欢的那杯用了</text>
+    <text x="718" y="363" fill="#ffdc90" font-size="29" font-weight="600">15 克咖啡粉和 220 克水。</text>
   </g>
 </svg>

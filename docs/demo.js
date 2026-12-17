@@ -1,145 +1,80 @@
-// The two public sample entries are the only data used by this walkthrough.
-const entries = {
-  first: {
-    id: 'E0001',
-    title: '验证集上的进步能延续到室外吗？',
-    raw: '验证集准确率提高了两个百分点。我猜室外照片也会分得更准。',
-    summary: '我观察到验证集准确率提高了两个百分点。对室外照片的效果还只是猜测。'
-  },
-  second: {
-    id: 'E0002',
-    title: '撤回对室外效果的猜测',
-    raw: '我收回关于室外照片的猜测。室外数据还没测过。',
-    summary: '室外数据尚未测试，我撤回此前对室外效果的判断。'
-  }
-};
-
-const steps = [
+// The coffee example is also available in the page without JavaScript.
+const get = id => document.getElementById(id);
+const fields = ['when', 'question', 'lead', 'focus', 'rest', 'one', 'prefix', 'two', 'conclusion'];
+const choices = [...document.querySelectorAll('.choices button')];
+const examples = [
   {
-    prompt: '记下我的理解。' + entries.first.raw,
-    result: '保存 1 条原话，新建 1 个主题。',
-    heading: '这次收录了什么？',
-    detail: '“我猜”保留在原话里。主题页把验证集上的观察和对室外效果的猜测分开写。',
-    next: '下一步 · 更正'
+    key: 'coffee',
+    title: get('topic').textContent,
+    ...Object.fromEntries(fields.map(id => [id, get(id).textContent]))
   },
   {
-    prompt: '请更正上次的记录。' + entries.second.raw,
-    result: '追加 1 条更正，更新同一主题。原话保留。',
-    heading: '理解演变',
-    detail: '我曾猜测室外照片也会分得更准，后来撤回了这个猜测。验证集上的观察仍然保留。',
-    next: '下一步 · 回查'
+    key: 'book',
+    title: '怎么知道自己读懂了',
+    when: '下次读书时',
+    question: '我上次是怎么发现自己没读懂的？',
+    lead: '你试着',
+    focus: '合上书，用自己的话讲一遍',
+    rest: '。读的时候觉得句句都懂，一讲却卡住了，才发现自己没弄懂那一段。',
+    one: '我一直觉得，读一段话能看懂每一句，就算读懂了。',
+    two: '今天合上书想给朋友讲一遍，刚讲两句就卡住了。能看懂每句，不代表我真懂了。',
+    prefix: '更正我上次对“读懂”的看法。',
+    conclusion: '我原以为看懂每句就算读懂了。直到合上书给朋友讲时卡住了，我才发现自己还没读懂。'
   },
   {
-    prompt: '我最初怎么看室外效果？现在能确定什么？请给出两次原话。',
-    result: '找到 2 条记录和 1 个主题。只读，未写入。',
-    heading: '回查结果',
-    detail: '能确定的提升仅限验证集。下面是两次原话的转录，未经独立核对。',
-    next: '从头演示'
+    key: 'camera',
+    title: '窗边怎么拍人像',
+    when: '下次拍照时',
+    question: '上次在家拍人像，我是怎么把脸拍亮的？',
+    lead: '你让朋友',
+    focus: '转过身，侧对着窗户',
+    rest: '。之前他背对窗户，脸很暗。换了方向以后，你觉得亮多了。',
+    one: '今天在家给朋友拍照，他背对着窗户，窗外很亮，脸却很暗。',
+    two: '后来我让他转过身，侧对窗户，照片里的脸亮多了。',
+    prefix: '记下这次窗边拍照的办法。',
+    conclusion: '在家给朋友拍照时，背对窗户会让脸显得很暗。这次让他侧对窗户，脸就亮多了。'
   }
 ];
 
-const get = id => document.getElementById(id);
-const buttons = document.querySelectorAll('.steps button');
-let step = 0;
-let playing;
-
-function showNote(key) {
-  const entry = entries[key];
-  for (const node of document.querySelectorAll('.links button')) {
-    node.setAttribute('aria-pressed', node.dataset.note === key);
+function selectExample(index) {
+  const example = examples[index];
+  choices.forEach((button, i) => button.setAttribute('aria-pressed', index === i));
+  for (const field of fields) {
+    const text = example[field];
+    get(field).textContent = field === 'question' ? text.replace('，', '，\n') : text;
   }
-  get('page').textContent = entry ? entry.id : '主题页';
-  get('entryView').hidden = !entry;
-  get('topicView').hidden = !!entry;
-  if (entry) {
-    get('entryId').textContent = entry.id + (key === 'first' ? ' · 原始记录' : ' · 更正 E0001');
-    get('entryTitle').textContent = entry.title;
-    get('raw').textContent = entry.raw;
-    get('summary').textContent = entry.summary;
-  }
-  // GitHub contains the final topic, including its revision.
-  get('source').firstChild.textContent = !entry && step === 0 ? '最终示例' : '示例文件';
-  const path = entry ? 'Entries/' + entry.id : 'Knowledge/K0001-室外泛化';
-  get('source').href = 'https://github.com/FanboZhao/knowledge-skill/blob/main/examples/' + path + '.md';
+  document.querySelector('.sketch use').setAttribute('href', '#' + example.key);
+  get('topic').textContent = example.title;
+  get('quote1').textContent = example.one;
+  get('quote2').textContent = example.two;
+  get('ask').textContent = example.question;
+  get('reply').textContent = example.lead + example.focus + example.rest;
+  get('captureText').textContent = '$knowledge 帮我记下，' + example.one;
+  document.querySelector('.entry details').open = false;
+  const next = (index + 1) % examples.length;
+  get('another').firstChild.textContent = '换个例子 · ' + choices[next].textContent + ' ';
+  get('another').onclick = () => selectExample(next);
 }
 
-function showStep(index) {
-  step = index;
-  const view = steps[index];
-  document.querySelector('.stage').classList.toggle('initial', index === 0);
-  buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
-  get('request').textContent = view.prompt;
-  get('result').textContent = view.result;
-  get('label').textContent = index ? '未知' : '猜测';
-  get('claim').textContent = index ? '室外数据还没测过，效果未知。' : '我猜室外照片也会分得更准。';
-  get('cite').dataset.note = index ? 'second' : 'first';
-  get('cite').textContent = entries[get('cite').dataset.note].id;
-  get('detailTitle').textContent = view.heading;
-  get('detailText').textContent = view.detail;
-  get('viewFirst').hidden = index === 2;
-  get('history').hidden = index !== 2;
-  get('next').querySelector('span').textContent = view.next;
-  showNote('topic');
-}
+choices.forEach((button, index) => button.onclick = () => selectExample(index));
+selectExample(0);
 
-function pause() {
-  clearInterval(playing);
-  playing = null;
-  get('playback').querySelector('use').setAttribute('href', '#play');
-  get('playback').querySelector('span').textContent = '自动播放';
-}
-
-get('playback').onclick = () => {
-  if (playing) return pause();
-  if (step === steps.length - 1) showStep(0);
-  get('playback').querySelector('use').setAttribute('href', '#pause');
-  get('playback').querySelector('span').textContent = '暂停播放';
-  playing = setInterval(() => {
-    showStep(step + 1);
-    if (step === steps.length - 1) pause();
-  }, 6500);
-};
-
-function selectStep(index) {
-  pause();
-  showStep(index);
-}
-
-buttons.forEach((button, index) => button.onclick = () => selectStep(index));
-get('next').onclick = () => selectStep((step + 1) % steps.length);
-for (const button of document.querySelectorAll('[data-note], #cite')) {
-  if (button.closest('#history')) {
-    button.querySelector('span').textContent = entries[button.dataset.note].raw;
-  }
-  button.onclick = () => {
-    pause();
-    showNote(button.dataset.note);
-    if (get('paper').getBoundingClientRect().top > window.innerHeight * 0.7) {
-      document.querySelector('article').scrollIntoView({block: 'start'});
-    }
-  };
-}
-
-get('guide').onclick = () => {
-  pause();
-  document.querySelector('dialog').showModal();
-};
-for (const button of document.querySelectorAll('[data-copy]')) {
-  const label = button.querySelector('span');
-  const original = label.textContent;
+const guide = document.querySelector('dialog');
+document.querySelectorAll('[data-start]').forEach(button => {
+  button.onclick = () => guide.showModal();
+});
+for (const button of guide.querySelectorAll('[data-copy]')) {
   let reset;
   button.onclick = async () => {
-    pause();
     const source = get(button.dataset.copy);
     try {
       await navigator.clipboard.writeText(source.textContent.trim());
-      label.textContent = '已复制';
+      button.textContent = '已复制';
     } catch {
       window.getSelection().selectAllChildren(source);
-      label.textContent = '请手动复制';
+      button.textContent = '请手动复制';
     }
     clearTimeout(reset);
-    reset = setTimeout(() => { label.textContent = original; }, 1800);
+    reset = setTimeout(() => { button.textContent = '复制'; }, 1800);
   };
 }
-showStep(0);

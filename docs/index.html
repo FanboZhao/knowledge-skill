@@ -3,141 +3,192 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="点选收录、更正和回查，看看 Knowledge Skill 如何把你在 Codex 里说的话整理成可追溯的 Markdown 笔记。">
-  <title>Knowledge Skill · 交互演示</title>
+  <meta name="description" content="Knowledge Skill 是 Codex 里的个人笔记助手。用自己的话记下经验，以后直接问，就能找回当时的想法。">
+  <title>Knowledge Skill · 用对话记笔记，以后直接问</title>
   <link rel="stylesheet" href="demo.css">
   <script src="demo.js" defer></script>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
-    <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
-    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
-    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M3 9h14v5a7 7 0 0 1-14 0zM17 10h2a3 3 0 1 1 0 6h-2M6 3v2m4-3v3m4-2v2"/></symbol>
+    <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="coffee" viewBox="0 0 202 162">
+      <g stroke="#303f37" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5">
+        <path d="M13 119Q2 129 15 138T70 149Q120 150 134 132T108 107Z" fill="#c2d9b7" stroke="none"/>
+        <ellipse cx="88" cy="119" rx="73" ry="23" fill="#ffedbf"/>
+        <ellipse cx="87" cy="117" rx="52" ry="13" fill="#e8ad61" stroke-width="2"/>
+        <path d="M132 64C179 45 174 104 128 102L128 91C158 90 163 66 133 76Z" fill="#ed874f"/>
+        <path d="M33 57Q35 125 83 125Q137 126 139 57Z" fill="#f7985a"/>
+        <path d="M45 83Q50 99 58 104M56 87l4 6" fill="none" stroke="#ffddb0" stroke-width="5"/>
+        <ellipse cx="86" cy="56" rx="53" ry="16" fill="#ffefce"/>
+        <path d="M42 63Q78 41 130 63Q84 82 42 63Z" stroke-width="2" fill="#824431"/>
+        <path d="M73 56q13-4 23 0t17 1" fill="none" stroke="#f7c688" stroke-width="2"/>
+        <path d="M72 35C51 12 88 20 74 4M96 32Q83 24 98 12" stroke-width="3" fill="none"/>
+        <path d="M166 10q2 17 17 20-15 0-18 18-1-17-17-19 16-1 18-19Z" fill="#ffc65a" stroke-width="2.4"/>
+        <path d="m15 55-8-3m15-9-5-9m14 3v-7" fill="none"/>
+        <g fill="#ac6345" stroke-width="2.4">
+          <ellipse cx="173" cy="117" rx="13" ry="8" transform="rotate(-34 173 117)"/>
+          <ellipse cx="156" cy="142" rx="12" ry="8" transform="rotate(15 156 142)"/>
+          <path d="M164 125q12-2 19-15m-38 30q8 5 22 5" fill="none"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="book" viewBox="0 0 202 162">
+      <g stroke="#293f38" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+        <path d="M12 138q62 22 163-2l-48-26Z" stroke="none" fill="#bacdb3"/>
+        <path d="m11 67 74-8 78-13 23 80q-54-4-74 19-44-16-89-3Z" fill="#41957c"/>
+        <path d="M13 52Q37 32 93 51q21-24 70-18l18 83q-53 0-70 21-32-20-87-7Z" fill="#fff1d0"/>
+        <path d="m93 51 18 86M36 66q17-8 42-2M42 80q20-5 37-1M46 94l18-2M119 61q14-11 30-10M122 74q10-7 31-8M125 87l13-6" fill="none" stroke-width="2.4"/>
+        <path d="m132 35 8 34 9-10 12 5-6-32Z" fill="#fa975c"/>
+        <path d="M49 8q1 14 14 16-13 1-16 17-1-15-14-18Q46 20 49 8Z" fill="#ffbf5c" stroke-width="2.3"/>
+        <path d="m86 29-7-12m18 8 3-19m11 21 8-10" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 202 162">
+      <ellipse cx="98" cy="139" rx="85" ry="12" fill="#bfd4b4"/>
+      <g stroke="#293f38" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-8 100 80)">
+        <path d="M41 48V31h24v15m13-5 10-19h36l9 21" fill="#eb8753"/>
+        <rect x="23" y="40" width="156" height="96" rx="14" fill="#ffefcd"/>
+        <path d="M23 70h156v52H23Z" fill="#409278"/>
+        <circle cx="105" cy="91" r="40" fill="#f99558"/>
+        <circle cx="105" cy="91" r="29" fill="#293f38"/>
+        <path d="M90 90q3-12 13-13" stroke="#fff6dd" stroke-width="6" fill="none"/>
+        <circle cx="118" cy="102" r="5" fill="#fff6dd" stroke="none"/>
+        <rect x="144" y="49" width="22" height="12" rx="3" fill="#ffce71"/>
+        <path d="M27 6q2 16 16 18-15 2-16 19-1-17-16-19Q25 22 27 6Z" fill="#ffbe57" stroke-width="2.5"/>
+      </g>
+    </symbol>
   </svg>
-  <header>
-    <div class="wrap bar">
-      <div class="brand">
-        <svg width="36" height="36" viewBox="0 0 80 80" aria-hidden="true">
-          <rect width="80" height="80" rx="18" fill="#0d282f"/>
-          <g transform="translate(8 8)">
-            <path d="M8 18 32 6l24 12-24 12Z" fill="#85efcf"/>
-            <path d="m8 31 24 12 24-12M8 44l24 12 11-5.5" fill="none" stroke="#85efcf" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-            <circle cx="54" cy="45" r="5" fill="#ffc47d"/>
-          </g>
-        </svg>
-        Knowledge Skill
-      </div>
-      <nav aria-label="资源">
-        <a href="https://github.com/FanboZhao/knowledge-skill" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#out"/></svg></a>
-        <button class="install" id="guide">安装指南</button>
-      </nav>
+  <header class="wrap">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 80 80" aria-hidden="true">
+        <rect width="80" height="80" rx="20" fill="#153f35"/>
+        <g transform="translate(8 8)">
+          <path d="M8 18 32 6l24 12-24 12Z" fill="#85efcf"/>
+          <path d="m8 31 24 12 24-12M8 44l24 12 11-5.5" fill="none" stroke="#85efcf" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="54" cy="45" r="5" fill="#ffc47d"/>
+        </g>
+      </svg>
+      Knowledge Skill
     </div>
+    <nav aria-label="页面导航">
+      <a href="#story">怎么记笔记</a>
+      <a href="#faq">常见问题</a>
+      <button class="primary" data-start>开始使用 <svg class="icon"><use href="#right"/></svg></button>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <div class="intro">
-      <div>
-        <h1>从一句原话，到<span>一页知识</span>。</h1>
-        <p>点选步骤，看同一页笔记如何保留原话、更新判断。</p>
-      </div>
-      <div class="steps" role="group" aria-label="演示步骤">
-        <button aria-pressed="true"><b>1</b>收录</button>
-        <button aria-pressed="false"><b>2</b>更正</button>
-        <button aria-pressed="false"><b>3</b>回查</button>
-      </div>
-    </div>
-    <noscript>交互演示需要启用 JavaScript。也可以<a href="https://github.com/FanboZhao/knowledge-skill/blob/main/examples/Home.md">直接浏览示例笔记</a>。</noscript>
-    <section class="stage" aria-label="知识库演示">
-      <div class="conversation">
-        <div class="line">
-          <h2><svg class="icon"><path d="m4 5 7 7-7 7m9 0h7"/></svg>发给 Codex</h2>
-          <button class="quiet" data-copy="prompt"><svg class="icon"><use href="#copy"/></svg><span>复制指令</span></button>
-        </div>
-        <div class="prompt" id="prompt"><code>$knowledge</code> <span id="request"></span></div>
-        <p class="result" role="status"><svg class="icon"><use href="#check"/></svg><span id="result"></span></p>
-
-        <div class="graph">
-          <h3>笔记关联 <span>点击节点查看内容</span></h3>
-          <div class="links" role="group" aria-label="选择笔记">
-            <button id="first" data-note="first"><svg class="icon"><use href="#file"/></svg>原话 <small>E0001</small></button>
-            <button id="second" data-note="second"><svg class="icon"><use href="#file"/></svg>更正 <small>E0002</small></button>
-            <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path class="single" d="M0 50H100"/>
-              <path class="pair" d="M0 24C55 24 35 50 80 50H100M0 76C55 76 35 50 80 50"/>
-            </svg>
-            <button id="topic" data-note="topic"><svg class="icon"><use href="#book"/></svg>主题 <small>K0001</small></button>
-          </div>
-        </div>
-        <div class="controls line">
-          <button class="quiet" id="playback"><svg class="icon"><use href="#play"/></svg><span>自动播放</span></button>
-          <button class="next" id="next"><span></span><svg class="icon"><use href="#arrow"/></svg></button>
+  <main>
+    <section id="examples" class="hero wrap" aria-label="认识 Knowledge Skill">
+      <div class="intro">
+        <h1>记下自己的想法，<br><em>以后直接问。<svg viewBox="0 0 330 18" preserveAspectRatio="none" aria-hidden="true"><path d="M5 13Q132 -2 322 9Q260 7 210 14" stroke="#efaa54" stroke-width="6" stroke-linecap="round" fill="none"/></svg></em></h1>
+        <p>Knowledge Skill 是 Codex 里的个人笔记助手。你决定记哪几句话，它保留原话，把不同聊天里记下的相关想法整理到一起。普通聊天不会自动变成笔记。</p>
+        <p class="pick">选一个例子，看看以后能问什么</p>
+        <div class="choices" role="group" aria-label="选择生活中的例子">
+          <button aria-pressed="true"><svg class="icon"><use href="#cup"/></svg>冲咖啡</button>
+          <button aria-pressed="false"><svg class="icon"><use href="#pages"/></svg>读书</button>
+          <button aria-pressed="false"><svg class="icon"><use href="#photo"/></svg>学拍照</button>
         </div>
       </div>
 
-      <article aria-label="笔记预览">
-        <div class="line toolbar">
-          <h2><svg class="icon"><use href="#book"/></svg>MyKnowledge <span class="slash">/</span><span id="page"></span></h2>
-          <a id="source" href="https://github.com/FanboZhao/knowledge-skill/blob/main/examples/Home.md" target="_blank" rel="noopener">示例文件<svg class="icon"><use href="#out"/></svg></a>
-        </div>
-        <div id="paper" aria-live="polite" aria-atomic="true">
-          <div id="topicView">
-            <div class="eyebrow">K0001 <span>·</span> 室外泛化</div>
-            <h2>验证集表现更好，室外照片也会分得更准吗？</h2>
-            <h3>当前理解</h3>
-            <div class="fact"><strong>观察</strong><span>验证集准确率提高了两个百分点。</span><button class="cite" data-note="first">E0001</button></div>
-            <div class="fact"><strong id="label"></strong><span id="claim"></span><button id="cite" class="cite"></button></div>
-            <div class="detail">
-              <h3 id="detailTitle"></h3>
-              <p id="detailText"></p>
-              <button id="viewFirst" class="text-button" data-note="first">查看最初的原话 <svg class="icon"><use href="#arrow"/></svg></button>
-              <div id="history" hidden>
-                <button data-note="first"><b>E0001</b><span></span></button>
-                <button data-note="second"><b>E0002</b><span></span></button>
-              </div>
-            </div>
-          </div>
-          <div id="entryView" hidden>
-            <div class="eyebrow" id="entryId"></div>
-            <h2 id="entryTitle"></h2>
-            <h3>原文 <small>转录未核对</small></h3>
-            <blockquote id="raw"></blockquote>
-            <h3>当次整理 · Agent</h3>
-            <p id="summary"></p>
-            <button class="text-button" data-note="topic"><svg class="icon"><use href="#book"/></svg>返回主题页</button>
-          </div>
-        </div>
-      </article>
+      <div class="paper-wrap">
+        <article class="paper" aria-label="提问示例" aria-live="polite">
+          <svg class="sketch" aria-hidden="true" viewBox="0 0 202 162"><use href="#coffee"/></svg>
+          <p class="when"><span id="when">一个月后</span>，你问</p>
+          <h2 id="question">上次那杯好喝的咖啡，我是怎么冲的？</h2>
+          <p class="note-label"><svg class="icon"><use href="#pages"/></svg>根据你自己的笔记</p>
+          <p class="answer"><span id="lead">你喜欢的那杯用了 </span><mark id="focus">15 克咖啡粉和 220 克水</mark><span id="rest">。之前同样多的粉加了 250 克水，你觉得有点淡。</span></p>
+          <a class="text-link" href="#story">这句回答是怎么来的？ <svg class="icon"><use href="#down"/></svg></a>
+        </article>
+      </div>
     </section>
-    <footer>
-      <span>虚构示例 · 仅在浏览器内回放，不调用模型或读写你的笔记。</span>
-      <a href="https://github.com/FanboZhao/knowledge-skill/blob/main/examples/Home.md" target="_blank" rel="noopener">浏览 Markdown 示例 <svg class="icon"><use href="#out"/></svg></a>
-    </footer>
+
+    <section id="story">
+      <div class="narrow">
+        <h2>答案就藏在你记下的两段话里。</h2>
+        <p>安装后，在 Codex 聊天框里输入 <code>$knowledge</code>，接着说出你想记的那几句话。</p>
+        <ol class="messages">
+          <li>
+            <h3>第一次，把自己的发现记下来</h3>
+            <p><code>$knowledge</code> 帮我记下，<span id="one">15 克咖啡粉加 250 克水，我觉得有点淡。</span></p>
+          </li>
+          <li>
+            <h3>后来，换个对话也能接着记</h3>
+            <p><code>$knowledge</code> <span id="prefix">补到上次的咖啡笔记里。</span><span id="two">今天还是 15 克咖啡粉，水减到 220 克。这杯我很喜欢。</span></p>
+          </li>
+        </ol>
+        <div class="entry">
+          <div class="entry-title"><svg class="icon"><use href="#pages"/></svg>整理到同一页 · <strong id="topic">我喜欢的咖啡比例</strong></div>
+          <p id="conclusion">同样是 15 克咖啡粉，加 250 克水我觉得偏淡，换成 220 克水就很合我的口味。</p>
+          <details>
+            <summary>翻看当时的两段原话</summary>
+            <blockquote id="quote1">15 克咖啡粉加 250 克水，我觉得有点淡。</blockquote>
+            <blockquote id="quote2">今天还是 15 克咖啡粉，水减到 220 克。这杯我很喜欢。</blockquote>
+            <small>实际使用时，聊天内容由 AI 转录。需要一字不差时，可以让它直接读取你指定的纯文本文件。</small>
+          </details>
+        </div>
+        <div class="ask">
+          <h3>想用的时候，直接问</h3>
+          <p><code>$knowledge</code> <span id="ask">上次那杯好喝的咖啡，我是怎么冲的？</span></p>
+          <p class="reply"><strong>根据这两次记录</strong><span id="reply">你喜欢的那杯用了 15 克咖啡粉和 220 克水。之前同样多的粉加了 250 克水，你觉得有点淡。</span></p>
+        </div>
+        <div class="actions">
+          <button class="primary" data-start>我也想这样记 <svg class="icon"><use href="#right"/></svg></button>
+          <a href="#examples" class="text-link" id="another">换个例子 · 读书 <svg class="icon"><use href="#right"/></svg></a>
+        </div>
+        <p class="fine">以上是虚构示例。网页只展示用法，不会读取或保存你的笔记。</p>
+      </div>
+    </section>
+
+    <section class="narrow" id="faq">
+      <h2>你可能还想知道</h2>
+      <details>
+        <summary>和直接翻聊天记录有什么不同？</summary>
+        <p>你可以把几次聊天里值得留的部分整理到同一页。以后只要说出想找的事，就能看到整理后的答案和当时的原话，不用先想起是哪一天、哪次聊天。</p>
+      </details>
+      <details>
+        <summary>如果我后来改变了想法呢？</summary>
+        <p>告诉它哪句话需要改，以及你现在怎么想。它会把新想法写进同一页，也会保留你当初的说法。你可以问“我为什么改变了看法？”，有记录的原因才会成为答案。</p>
+      </details>
+      <details>
+        <summary>我的笔记存在哪儿？别人能看到吗？</summary>
+        <p>笔记是你电脑里的一组文本文件。可以直接打开，也可以用 Obsidian 阅读。这个技能不会主动上传或公开笔记。你让 AI 查阅时，相关内容可能会发给所使用的模型。选择文件夹时也请留意它是否已共享或同步。</p>
+      </details>
+      <details>
+        <summary>能在普通 ChatGPT 网页里用吗？</summary>
+        <p>目前需要能读写本地文件的 Codex。它是 OpenAI 的 AI 助手，可以在你的电脑上整理文件。普通网页聊天无法仅靠这个技能访问电脑里的笔记。</p>
+      </details>
+    </section>
   </main>
 
+  <footer class="wrap">
+    <span>Knowledge Skill</span>
+    <a href="https://github.com/FanboZhao/knowledge-skill#readme" target="_blank" rel="noopener">在 GitHub 查看使用说明 ↗</a>
+  </footer>
+
   <dialog aria-labelledby="guideTitle">
-    <div class="line">
-      <h2 id="guideTitle">在 Codex 里开始使用</h2>
-      <form method="dialog"><button aria-label="关闭安装指南">×</button></form>
+    <div class="dialog-title">
+      <h2 id="guideTitle">怎么开始用？</h2>
+      <form method="dialog"><button aria-label="关闭使用说明">×</button></form>
     </div>
-    <p>使用 macOS 或 Linux、Python 3.10+ 和可访问本地文件的 Codex。逐条发送下列消息。</p>
+    <p>这个网页用来看例子。要记自己的笔记，请在电脑上打开 Codex，逐条发送下面的消息。前两步只做一次。</p>
     <ol>
-      <li>安装 Skill
+      <li>安装这个笔记助手
         <div><code id="installText">$skill-installer 请安装下面的 Skill
-https://github.com/FanboZhao/knowledge-skill/tree/v0.2.0/skills/knowledge</code><button data-copy="installText" aria-label="复制安装指令"><span>复制</span></button></div>
+https://github.com/FanboZhao/knowledge-skill/tree/v0.2.0/skills/knowledge</code><button data-copy="installText" aria-label="复制安装消息">复制</button></div>
       </li>
-      <li>在新会话里指定自己的私人文件夹
-        <div><code id="bindText">$knowledge 在 ~/Documents/MyKnowledge 创建个人知识库，并设为跨项目默认库。</code><button data-copy="bindText" aria-label="复制建库指令"><span>复制</span></button></div>
+      <li>新开一次聊天，选个私人文件夹放笔记
+        <div><code id="bindText">$knowledge 在 ~/Documents/MyKnowledge 创建个人知识库，并设为跨项目默认库。</code><button data-copy="bindText" aria-label="复制建库消息">复制</button></div>
       </li>
-      <li>把示例换成你自己的理解
-        <div><code id="captureText">$knowledge 记下我的理解。验证集准确率提高了两个百分点。我猜室外照片也会分得更准。</code><button data-copy="captureText" aria-label="复制收录指令"><span>复制</span></button></div>
+      <li>记第一条，把例子换成你自己的话
+        <div><code id="captureText">$knowledge 帮我记下，15 克咖啡粉加 250 克水，我觉得有点淡。</code><button data-copy="captureText" aria-label="复制记录示例">复制</button></div>
       </li>
     </ol>
-    <a href="https://github.com/FanboZhao/knowledge-skill#readme" target="_blank" rel="noopener">查看跨项目与 Obsidian 用法 <svg class="icon"><use href="#out"/></svg></a>
+    <p class="fine">需要 macOS 或 Linux、Python 3.10 或更高版本，并允许 Codex 访问笔记文件夹。无需另装笔记软件。</p>
+    <a class="text-link" href="https://github.com/FanboZhao/knowledge-skill#readme" target="_blank" rel="noopener">完整使用说明 ↗</a>
   </dialog>
 </body>
 </html>

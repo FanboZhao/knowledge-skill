@@ -2,13 +2,15 @@
   <img src="assets/hero.svg" width="100%" alt="Knowledge Skill for Codex" />
 </p>
 
-用 `$knowledge` 保留原话，整理成可跨项目回查的本地 Markdown 笔记。**只记你指定的内容。**
+**Knowledge Skill 是一款 Codex 笔记技能，能把你在不同对话里记下的想法整理到一起，以后问一句就能找回原话。**
 
-**[▶ 免安装体验收录与更正](https://zhaofanbo.com/knowledge-skill/)**　 · 　[浏览示例笔记](examples/Home.md)　 · 　[接入 Obsidian](#接入-obsidian)
+比如，你在两次聊天里记下了不同的咖啡配方。一个月后，你问“上次那杯好喝的咖啡是怎么冲的？”它就能找出你喜欢的比例和当时的评价。**只记你指定的内容。**
 
-## 三条消息，存下第一条笔记
+[看三个生活例子 →](https://zhaofanbo.com/knowledge-skill/)　 · 　[三步开始](#三步开始)　 · 　[接入 Obsidian](#接入-obsidian)
 
-**逐条发给本机 Codex**，前两步只做一次。支持 macOS 和 Linux，需 Python 3.10+ 和本地文件权限。Obsidian 可选。
+## 三步开始
+
+**把下面三条消息逐条发给电脑上的 Codex。** 前两步只做一次。需要 macOS 或 Linux、Python 3.10+ 和本地文件访问权限。
 
 **1 · 安装 Skill**
 
@@ -17,48 +19,46 @@ $skill-installer 请安装下面的 Skill
 https://github.com/FanboZhao/knowledge-skill/tree/v0.2.0/skills/knowledge
 ```
 
-**2 · 新开一个会话，选择私人文件夹**　可以替换下面的目录。
+**2 · 新开一个会话，选个文件夹放笔记**　可以替换下面的目录。
 
 ```text
 $knowledge 在 ~/Documents/MyKnowledge 创建个人知识库，并设为跨项目默认库。
 ```
 
-**3 · 存下第一条笔记**　把下面的实验例子换成你自己的理解。
+**3 · 存下第一条笔记**　把咖啡的例子换成你自己想记的话。
 
 ```text
-$knowledge 记下我的理解。验证集准确率提高了两个百分点。我猜室外照片也会分得更准。
+$knowledge 帮我记下，15 克咖啡粉加 250 克水，我觉得有点淡。
 ```
 
-**怎样确认成功？** 打开 `MyKnowledge/Home.md`，点进主题，再点来源链接。你会看到原话和当次整理。以后在有权限的项目里，直接从第 3 步开始。
+记好后，点开 Codex 给出的文件链接，就能看到原话和整理后的笔记。也可以从 `MyKnowledge/Home.md` 开始读。
 
-## 改变想法后，原话还在吗？
+## 以后怎么接着用？
 
-**还在。** 例如，你想撤回对室外照片的猜测，同时保留验证集上的观察。
+**再试一次，接着记。** 不用找回原来的聊天，也不用记住笔记叫什么。
 
 ```text
-$knowledge 请更正上次的记录。我收回关于室外照片的猜测。室外数据还没测过。
+$knowledge 补到上次的咖啡笔记里。今天还是 15 克咖啡粉，水减到 220 克。这杯我很喜欢。
 ```
 
-[![两条原话关联同一主题。更正后保留验证集的提升，室外效果改为未知。点击打开演示](assets/trace.svg)](https://zhaofanbo.com/knowledge-skill/)
-
-[查看第一条原话](examples/Entries/E0001.md) · [查看更正](examples/Entries/E0002.md) · [查看更新后的主题页](examples/Knowledge/K0001-室外泛化.md)
-
-换个项目也可以直接问。回查只读取笔记，不会产生新记录。
+**想用时，直接问。** 这次只查笔记，不会新增一条记录。
 
 ```text
-$knowledge 我最初怎么看室外效果？现在能确定什么？请给出两次原话。
+$knowledge 上次那杯好喝的咖啡，我是怎么冲的？
 ```
 
-[在交互演示中试一遍 →](https://zhaofanbo.com/knowledge-skill/) 演示用虚构内容回放整个过程，不连接你的知识库。
+[![两次咖啡笔记。第一次 15 克粉配 250 克水，偏淡。后来 15 克粉配 220 克水，更合口味。](assets/trace.svg)](https://zhaofanbo.com/knowledge-skill/)
+
+[看咖啡、读书和拍照的完整例子](https://zhaofanbo.com/knowledge-skill/) · [看看实际生成的 Markdown 文件（实验笔记示例）](examples/Home.md)
 
 ## 平时怎么用
 
 | 想做的事 | 发给 Codex 的消息 |
 | --- | --- |
-| 保存上一段 | `$knowledge 记下我上一段的理解，关联到已有主题。` |
+| 保存上一段 | `$knowledge 把我上一段话记下来，和以前关于这件事的笔记放在一起。` |
 | 只存原话 | `$knowledge 只保存我上一段的原话，不做整理。` |
-| 先看效果 | `$knowledge 预览你会怎样整理我上一段的话，先别写入。` |
-| 检查问题 | `$knowledge 检查断链、重复和前后矛盾，先列出问题。` |
+| 先看效果 | `$knowledge 先给我看看你会怎么整理上一段，暂时别保存。` |
+| 检查问题 | `$knowledge 找找哪些笔记重复了，哪些说法前后矛盾，先别改。` |
 | 确认位置 | `$knowledge 我现在用的是哪个知识库？给我完整路径。` |
 
 ## 接入 Obsidian
@@ -74,7 +74,7 @@ $knowledge 我最初怎么看室外效果？现在能确定什么？请给出两
 <details>
 <summary><strong>换个项目后，为什么能找到笔记却不能写入？</strong></summary>
 
-全局安装让 Codex 找到 Skill，默认绑定告诉它去哪里找笔记。写入还需要当前会话对该目录有权限。在 Codex 项目里添加知识库文件夹，或在启动 CLI 时使用下面的命令，路径改为自己的库。
+你已经告诉 Codex 笔记放在哪儿，但新项目可能还没有修改这个文件夹的权限。在 Codex 项目里添加知识库文件夹，或在启动 CLI 时使用下面的命令，路径改为自己的库。
 
 ```sh
 codex --add-dir "$HOME/Documents/MyKnowledge"
@@ -87,7 +87,7 @@ codex --add-dir "$HOME/Documents/MyKnowledge"
 <details>
 <summary><strong>已有知识库，怎样绑定、临时切换或解绑？</strong></summary>
 
-已用本 Skill 建过库，可以直接绑定。普通 Markdown 文件夹建议先在独立子目录建库，现有笔记不会自动导入。
+如果你已经用这个技能建过知识库，可以直接指定原来的文件夹。普通 Markdown 文件夹建议先在独立子目录建库，现有笔记不会自动导入。
 
 | 操作 | 发给 Codex 的消息 |
 | --- | --- |
