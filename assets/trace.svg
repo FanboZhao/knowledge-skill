@@ -1,47 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 456" width="1240" height="456" role="img" aria-labelledby="title desc">
-  <title id="title">两次冲咖啡的笔记</title>
-  <desc id="desc">两次冲咖啡都用了 15 克粉。第一次配 250 克水，感觉偏淡。后来用 220 克水，更合口味。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="454" viewBox="0 0 1120 454" role="img" aria-labelledby="title desc">
+  <title id="title">读书打卡复盘与幸存者偏差</title>
+  <desc id="desc">你刚记下幸存者偏差，Agent 找到了过去的读书打卡复盘。100 人中，只问了坚持到最后的 20 人，想了解的 80 人都没有被问到。</desc>
   <defs>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="11" cy="11" r="1.3" fill="#bad4cc" opacity=".5"/>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.3" fill="#ccc8b7" opacity=".5"/>
     </pattern>
-    <linearGradient id="bg" x2=".96" y2=".2">
-      <stop stop-color="#09232e"/>
-      <stop offset="1" stop-color="#104441"/>
-    </linearGradient>
+    <g id="five">
+      <circle cx="0" cy="0" r="6.7"/><circle cx="21" cy="0" r="6.7"/>
+      <circle cx="42" cy="0" r="6.7"/><circle cx="63" cy="0" r="6.7"/><circle cx="84" cy="0" r="6.7"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#five"/><use xlink:href="#five" x="105"/>
+      <use xlink:href="#five" x="210"/><use xlink:href="#five" x="315"/>
+    </g>
   </defs>
-  <rect width="1240" height="456" rx="22" fill="#edf5f1"/>
-  <rect width="1240" height="456" rx="22" fill="url(#dots)"/>
-  <g fill="none" stroke-width="3.5">
-    <path d="M524 124C598 124 586 228 646 228H669" stroke="#27957a"/>
-    <path d="M524 332C598 332 586 228 646 228" stroke="#27957a"/>
-    <path d="m654 215 15 13-15 13" stroke="#27957a" stroke-linecap="round"/>
-  </g>
-  <g fill="#fff" stroke="#bed6cd" stroke-width="1.5">
-    <rect x="34" y="36" width="492" height="176" rx="16"/>
-    <rect x="34" y="244" width="492" height="176" rx="16"/>
-  </g>
-  <g fill="#198369" stroke="#edf5f1" stroke-width="5">
-    <circle cx="526" cy="124" r="9"/><circle cx="526" cy="332" r="9"/>
-  </g>
-  <rect x="684" y="36" width="522" height="384" rx="18" fill="url(#bg)"/>
-  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" fill="#142e33">
-    <g font-size="23" font-weight="600" fill="#0b705d">
-      <text x="64" y="82">第一次，你记下</text>
-      <text x="64" y="290">后来，你又补充</text>
-      <text x="718" y="90" fill="#95ebcb">一个月后，你问</text>
+  <rect width="1120" height="454" rx="22" fill="#f8f6ec"/>
+  <rect width="1120" height="454" rx="22" fill="url(#dots)"/>
+  <path d="M478 121C549 121 505 227 573 227H620M478 333C549 333 505 227 573 227" fill="none" stroke="#388371" stroke-width="3"/>
+  <circle cx="551" cy="227" r="27" fill="#ffdc8a" stroke="#f8f6ec" stroke-width="5"/>
+  <path d="M551 211Q553 225 566 227Q553 229 551 243Q549 229 536 227Q549 225 551 211Z" fill="#21473d"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#1d382f" font-size="28">
+    <rect x="28" y="28" width="455" height="187" rx="14" fill="#fffefa" stroke="#dfd6c1" stroke-width="2"/>
+    <rect x="28" y="239" width="455" height="187" rx="14" fill="#e3f1e8" stroke="#c3d9cd" stroke-width="2"/>
+    <circle cx="483" cy="121" r="8" fill="#388371"/><circle cx="483" cy="333" r="8" fill="#388371"/>
+    <text x="58" y="80" font-size="24" font-weight="600" fill="#975426">上个月 · 读书打卡复盘</text>
+    <text x="58" y="134">只问了坚持到底的 20 人。</text>
+    <text x="58" y="177">另外 80 人为什么退出？</text>
+    <text x="58" y="291" font-size="24" font-weight="600" fill="#176650">今天 · 幸存者偏差</text>
+    <text x="58" y="345">只看到了留下来的人，</text>
+    <text x="58" y="388">忽略了那些离开的人。</text>
+    <rect x="610" y="28" width="482" height="398" rx="17" fill="#103f36"/>
+    <text x="644" y="81" fill="#e0f4e9" font-size="24" font-weight="600">Agent 找到了两页的联系</text>
+    <g transform="translate(651 122)">
+      <use xlink:href="#row" fill="#91e2c1"/>
+      <g fill="#ffc57c">
+        <use xlink:href="#row" y="24"/><use xlink:href="#row" y="48"/>
+        <use xlink:href="#row" y="72"/><use xlink:href="#row" y="96"/>
+      </g>
     </g>
-    <text x="64" y="135">15 克咖啡粉加 250 克水，</text>
-    <text x="64" y="173">我觉得有点淡。</text>
-    <text x="64" y="342">今天还是 15 克咖啡粉，水减到</text>
-    <text x="64" y="380">220 克。这杯我很喜欢。</text>
-    <path d="M718 217H1172" stroke="#639691" opacity=".55"/>
-    <g fill="#fff" font-size="29" font-weight="600">
-      <text x="718" y="139">上次那杯好喝的咖啡，</text>
-      <text x="718" y="180">我是怎么冲的？</text>
+    <g font-size="23">
+      <text x="644" y="268" fill="#91e2c1">问了 20 人</text>
+      <text x="906" y="268" fill="#ffc57c">漏了 80 人</text>
     </g>
-    <text x="718" y="266" fill="#95ebcb" font-size="23">根据你的两次笔记</text>
-    <text x="718" y="314" fill="#fff">你喜欢的那杯用了</text>
-    <text x="718" y="363" fill="#ffdc90" font-size="29" font-weight="600">15 克咖啡粉和 220 克水。</text>
+    <path d="M644 294H1057" stroke="#679386"/>
+    <g fill="#fffdf3" font-weight="600" font-size="31">
+      <text x="644" y="348">你最想了解的 80 人，</text>
+      <text x="644" y="390">恰好一个都没问到。</text>
+    </g>
   </g>
 </svg>

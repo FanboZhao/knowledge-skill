@@ -12,10 +12,10 @@
 }
 * {box-sizing: border-box}
 html {scroll-behavior: smooth}
-body, h1, h2, h3, p, blockquote {margin: 0}
+body, h1, h2, h3, p, blockquote, figure {margin: 0}
 button, a {color: inherit; font: inherit; text-decoration: none; cursor: pointer}
 button {padding: 0; background: none; border: none}
-button, .text-link, .entry-title, .note-label {display: inline-flex; align-items: center; justify-content: center; gap: 8px}
+button, .text-link, .primary, .discovery .date {display: inline-flex; align-items: center; justify-content: center; gap: 8px}
 button, .primary, a {transition: color .16s, background .16s, transform .16s}
 button:active {transform: translateY(1px)}
 :focus-visible {outline: 3px solid #d17729; outline-offset: 4px}
@@ -25,68 +25,87 @@ h2 {font-size: clamp(27px, 3vw, 38px)}
 code {font: 500 .92em/1.6 "SFMono-Regular", Consolas, monospace; color: var(--green)}
 .symbols {position: absolute; width: 0; height: 0}
 .icon {width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none}
-.wrap {width: min(1110px, 88%); margin: auto}
+.wrap {width: min(1120px, 88%); margin: auto}
 .narrow {width: min(770px, 88%); margin: auto}
 header, footer, .actions, .dialog-title {display: flex; align-items: center; justify-content: space-between; gap: 16px}
 header {padding: 22px 0; border-bottom: 1px solid var(--line)}
-.brand, nav, .choices {display: flex; gap: 11px; align-items: center}
+.brand, nav {display: flex; gap: 11px; align-items: center}
 .brand {font: 700 22px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.7px}
 nav {gap: 32px; font-size: 15px; font-weight: 500}
 .primary {background: #154f41; color: white; border-radius: 50px; font-weight: 550; padding: 10px 21px; font-size: 15px; gap: 12px}
-.primary:hover {background: #0c392f}
+.primary:hover {background: #0c392f; color: white; text-decoration: none}
 .primary .icon {width: 18px; height: 18px}
 
-/* The first thing visitors see is a question they could ask their notes. */
-.hero {display: grid; grid-template-columns: 46% 48%; gap: 6%; align-items: center; padding: clamp(72px, 11vh, 128px) 0 clamp(74px, 11vh, 126px)}
-h1 {font-size: clamp(40px, 4.65vw, 62px); letter-spacing: -.045em; line-height: 1.28}
-h1 em {font-style: normal; color: var(--green); position: relative; white-space: nowrap}
-h1 em svg {position: absolute; left: 0; bottom: -7px; width: 84%; height: 15px}
-.intro > p:first-of-type {max-width: 25em; margin: 30px 0 32px; color: #40534c; font-size: clamp(16px, 1.42vw, 19px)}
-.pick {font-size: 14px; font-weight: 600; margin-bottom: 10px}
-.choices {gap: 10px}
-.choices button {border: 1px solid #cfd5c8; border-radius: 24px; padding: 8px 18px; font-size: 16px; white-space: nowrap; background: #fffef9}
-.choices button:hover {border-color: #397362}
-.choices [aria-pressed=true] {background: #d7eee2; color: #0a5743; border-color: #347a64; font-weight: 600}
-.paper-wrap {position: relative; isolation: isolate; margin: 6px 12px 0 0}
-.paper-wrap::before, .paper-wrap::after {content: ""; position: absolute; inset: 0; border-radius: 14px; border: 1px solid #6b83784a; z-index: -1}
-.paper-wrap::before {background: #83b49b; transform: rotate(3.2deg) translate(7px, 8px); box-shadow: 1px 18px 34px -15px #3e503a40}
-.paper-wrap::after {background: #fff7da; transform: rotate(1.4deg) translate(4px, 5px)}
-.paper {position: relative; padding: 40px 8% 32px 12%; border: 1px solid #dfdfd0; border-radius: 13px;
-  background: linear-gradient(90deg, transparent 8%, #d68e7340 8%, #d68e7340 calc(8% + 1px), transparent calc(8% + 1px)), #fffefa;
-  box-shadow: 0 6px 18px -8px #364b4036}
-.paper::before {content: ""; position: absolute; top: 26px; bottom: 24px; width: 16px; left: calc(4% - 8px); background: radial-gradient(circle, #ddd9c9 3px, #bfbdae 4px, transparent 4.5px) center top / 16px 38px repeat-y}
-.paper::after {content: ""; position: absolute; top: -13px; left: 28%; width: 105px; height: 27px; background: repeating-linear-gradient(45deg, #f5cf80aa 0 6px, #ffde9caa 6px 12px); transform: rotate(-5deg)}
-.sketch {position: absolute; width: 32%; top: -53px; right: -20px; transform: rotate(6deg)}
-.when {color: var(--accent); font-size: 15px; font-weight: 600}
-.paper h2 {font-size: clamp(24px, 2.28vw, 30px); line-height: 1.46; margin: 14px 0 20px; min-height: 2.92em; white-space: pre-line}
-.note-label {color: var(--green); border-top: 1px dashed #c5d1c6; display: flex; justify-content: flex-start; padding-top: 20px; font-size: 15px; font-weight: 600}
-.answer {font-size: clamp(17px, 1.45vw, 20px); line-height: 1.8; min-height: 5.4em; margin: 8px 0 20px}
-mark {color: inherit; background: linear-gradient(transparent 52%, #ffe49d 52% 95%, transparent 95%); font-weight: 600}
-.text-link {font-size: 15px; font-weight: 600; color: var(--green)}
-.text-link .icon {width: 17px; height: 17px}
+.text-link {font-weight: 600; font-size: 15px; color: var(--green)}
+.date {color: var(--accent); font-size: 15px; font-weight: 600; line-height: 1.55}
+mark {color: inherit; font-weight: 600; background: linear-gradient(transparent 52%, #ffda86 52% 95%, transparent 95%)}
+mark.kept {background-image: linear-gradient(transparent 52%, #bde5d4 52% 95%, transparent 95%)}
+.fine {font-size: 14px; color: var(--soft)}
+.hero {display: grid; grid-template-columns: 46% 48%; gap: 6%; align-items: center; padding: clamp(60px, 9vh, 100px) 0 clamp(64px, 10vh, 115px)}
+h1 {font-size: clamp(39px, 4.65vw, 62px); letter-spacing: -.045em; line-height: 1.3}
+h1 em {font-style: normal; color: var(--green); position: relative}
+h1 em svg {position: absolute; left: 0; bottom: -7px; width: 85%; height: 15px}
+.intro p {max-width: 25em; margin: 30px 0; color: #40534c; font-size: clamp(16px, 1.4vw, 19px)}
+.intro .primary {font-size: 16px; padding: 13px 23px}
+.board {position: relative; isolation: isolate; font-size: clamp(16px, 1.48vw, 20px); line-height: 1.62}
+.board::before {content: ""; position: absolute; inset: -6% -4%; z-index: -1; background: radial-gradient(#d3cdb8 1px, transparent 1.3px) center / 16px 16px; mask-image: radial-gradient(ellipse, #000 45%, transparent 77%)}
+.slip, .discovery {position: relative; border-radius: 13px; width: 84%; padding: 21px 6%; box-shadow: 0 8px 18px -9px #23392f35, 0 2px 3px #253e2b0b}
+.slip {border: 1px solid #deddd0; background: #fffefa; transform: rotate(-1.7deg)}
+.past::before {content: ""; position: absolute; top: -12px; left: 29%; width: 86px; height: 24px; background: repeating-linear-gradient(45deg, #f5cf80aa 0 6px, #ffde9caa 6px 12px); transform: rotate(-5deg)}
+.sketch {position: absolute; width: 24%; top: -28px; right: 2%; transform: rotate(7deg)}
+.board .date {margin-bottom: 8px}
+.today {width: 80%; margin: 17px 0 20px 9%; transform: rotate(1.3deg); border-color: #c5dbcf; background: #e2f1e8}
+.today .date, .linked article:last-child .date {color: var(--green)}
+.today .sketch {width: 22%; right: 5%; top: 11%}
+.thread {position: absolute; width: 16%; height: 69%; top: 16%; right: 0; overflow: visible}
+.discovery {background: #123f35; color: #fffef3; padding-block: 18px 23px; margin-left: 2%}
+.discovery .date {color: #a7eacb; display: flex; justify-content: flex-start}
+.discovery svg {color: #ffda86}
+.discovery p:last-child {font: bold clamp(23px, 2vw, 29px)/1.45 var(--serif)}
 
-#story {background: #fffefa; border-block: 1px solid var(--line); padding: 72px 0}
-#story h2 + p {color: var(--soft); margin-top: 15px}
-.messages {margin: 38px 0 20px; list-style: none; padding: 0; counter-reset: step}
-.messages li, .ask {position: relative; padding-left: 48px}
-.messages li {padding-bottom: 26px; counter-increment: step}
-.messages li::before, .ask::before {content: counter(step); background: #dff0e6; color: var(--green); display: grid; place-items: center; position: absolute; left: 0; top: 0; border-radius: 50%; width: 30px; height: 30px; font-weight: 600; font-size: 15px}
-.messages li::after {content: ""; position: absolute; left: 14px; top: 37px; bottom: 6px; border-left: 2px dotted #bacfc2}
-.messages li:last-child {padding-bottom: 0}
-.ask::before {content: "3"}
-h3 {font-size: 18px; line-height: 30px; font-weight: 600}
-.messages p, .ask p:first-of-type {margin-top: 12px; background: #f1f4ed; border-radius: 4px 16px 16px 16px; padding: 15px 21px}
-.entry {padding: 22px; margin: 0 0 32px 48px; background: #fff8e3; border-radius: 14px}
-.entry-title {color: #754824; font-size: 15px; display: flex; justify-content: start}
-.entry p, .reply {font-size: 16px; line-height: 1.8; margin: 10px 0}
-.entry summary {font-weight: 600; font-size: 14px; padding-top: 5px; color: var(--green)}
-blockquote {border-left: 2px solid #d2a165; font-size: 16px; padding-left: 15px; margin: 12px 0}
-small, .fine {font-size: 14px; color: var(--soft)}
-.reply {padding: 4px 0}
-.reply strong {display: block; color: var(--green); font-size: 15px; margin-bottom: 4px}
-.actions {margin: 28px 0 14px 48px; justify-content: flex-start; gap: 28px}
-.actions + p {padding-left: 48px}
-#faq {padding: 64px 0 72px}
+#story {background: #fffefa; border-block: 1px solid var(--line)}
+#story, #pages {padding-block: 76px}
+#story h2, #pages h2, .sub, .fine {text-align: center}
+#story h2 br {display: none}
+.sub {margin: 14px auto 42px; color: var(--soft); text-wrap: pretty}
+.pair, .linked, .compare {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px}
+h3 {font-size: 20px; font-weight: 600; line-height: 1.55}
+h3 span {display: inline-grid; place-items: center; margin-right: 10px; background: #dceddf; color: #145241; border-radius: 50%; width: 29px; height: 29px; font: 600 15px/1 Arial, sans-serif; vertical-align: 2px}
+.message {display: flex; flex-direction: column; align-items: start; padding: 28px 6%; background: #f7f6ed; border: 1px solid #e4e4d8; border-radius: 17px}
+.message > p, .compare h3 + p {font-size: 16px; color: var(--soft); margin: 12px 0 18px}
+blockquote {padding: 15px 20px; border-radius: 12px; background: #fffefa; box-shadow: 0 2px 7px #66572a0c}
+.message .text-link {margin-top: auto; padding-top: 16px}
+.search-trail {display: flex; gap: 10px; align-items: center; margin-bottom: 14px; color: var(--soft); font-size: 14px}
+.search-trail span {padding: 3px 9px; background: #eae9e0; border-radius: 5px}
+.search-trail span:last-child {color: #145241; background: #d8eee3; font-weight: 600}
+.compare {border-top: 1px solid var(--line); margin-top: 40px; padding: 40px 3% 0; align-items: center; gap: 8%}
+.switch {display: flex; gap: 10px}
+.switch button {border-radius: 30px; border: 1px solid #d2d9cd; font-size: 15px; font-weight: 600; padding: 6px 15px}
+.switch [data-group=heard]:is([aria-pressed=true],:hover) {color: #145241; background: #d8eee3; border-color: #347a64}
+.switch [data-group=missed]:is([aria-pressed=true],:hover) {color: #793a1b; background: #ffebc4; border-color: #c87b36}
+#reading {margin-top: 15px; font-size: 16px; min-height: 3.6em}
+figure {padding: 30px 6% 22px; border-radius: 15px; background: #f8f7ee}
+figure svg {width: 100%; display: block}
+.heard {fill: #227a60}
+.missed {fill: #d87f32}
+.heard, .missed {transition: opacity .25s}
+[data-focus=heard] .missed, [data-focus=missed] .heard {opacity: .23}
+figcaption {margin-top: 18px; display: flex; justify-content: space-between; font-size: 14px; color: var(--soft)}
+figcaption span::before {content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #227a60; margin-right: 6px}
+figcaption span + span::before {background: #d87f32}
+
+.linked {position: relative; gap: 36px; max-width: 970px; margin: auto}
+.linked article {padding: 28px 9%; background: #fffefa; border: 1px solid #dedfd3; border-radius: 16px; box-shadow: 0 7px 15px -12px #364b4036}
+.linked h3 {font: bold 27px/1.4 var(--serif); margin: 9px 0 14px}
+.linked article:last-child {background: #e6f1e9; border-color: #c6dbcd}
+.linked em {font-style: normal; font-weight: 600; color: var(--green)}
+.linked a {margin-top: 20px}
+.bridge {position: absolute; width: 62px; top: 50%; left: 50%; transform: translate(-50%, -50%)}
+aside {max-width: 780px; margin: 46px auto 0; text-align: center; text-wrap: pretty}
+aside p {margin-top: 8px}
+aside p:last-child {color: var(--soft); font-size: 15px}
+.actions {justify-content: center; margin: 30px auto 20px; gap: 24px}
+#faq {padding: 64px 0; border-top: 1px solid var(--line)}
 #faq h2 {margin-bottom: 26px}
 #faq details {border-top: 1px solid #d7d9cb}
 #faq details:last-child {border-bottom: 1px solid #d7d9cb}
@@ -110,25 +129,32 @@ dialog code {font-size: 13px; color: var(--ink); white-space: pre-wrap; overflow
 dialog li button {font-size: 13px; color: var(--green); padding: 6px; flex-shrink: 0}
 dialog .text-link {margin-top: 15px}
 
-@media (max-width: 1000px) {
-  .wrap {width: 90%}
-  .choices button {font-size: 15px; padding: 8px 12px}
-  .choices {gap: 7px}
-  .intro > p:first-of-type {margin: 24px 0}
-  .paper {padding-block: 28px}
-  .sketch {top: -34px; right: -12px}
+@media (max-width: 1060px) {
+  .wrap {width: 91%}
+  .slip, .discovery {padding-inline: 5%}
+  .today .sketch {width: 18%; right: 2%}
+  .pair, .compare {gap: 22px}
+  .compare {padding-inline: 0}
+  h3 {font-size: 18px}
 }
-@media (max-width: 830px) {
+@media (max-width: 850px) {
   .wrap, .narrow {width: min(89%, 590px)}
   nav a {display: none}
   header {padding: 16px 0}
-  .hero {grid-template-columns: 1fr; gap: 55px; padding: 42px 0 62px}
-  .intro > p:first-of-type {max-width: none}
-  h1 {font-size: clamp(35px, 8.8vw, 48px)}
-  .paper-wrap {margin: 0 6px 0 0}
-  .paper h2, .answer {min-height: 0}
-  .sketch {width: min(32%, 140px); top: -41px}
-  #story, #faq {padding: 44px 0}
+  .hero, .pair, .compare, .linked {grid-template-columns: 1fr}
+  .hero {gap: 62px; padding: 46px 0 60px}
+  h1 {font-size: clamp(32px, 9.2vw, 51px)}
+  .intro p {max-width: none; margin: 24px 0}
+  .board {font-size: 18px}
+  .sketch {max-width: 102px}
+  #story, #pages, #faq {padding-block: 48px}
+  #story h2 br {display: inline}
+  .sub {margin-bottom: 26px}
+  .compare {margin-top: 28px; padding-top: 28px}
+  .bridge {transform: translate(-50%, -50%) rotate(90deg)}
+  .linked article {padding: 28px 7%}
+  .linked article:last-child {padding-top: 36px}
+  .actions {flex-wrap: wrap; gap: 14px}
 }
 @media (max-width: 520px) {
   :root {font-size: 16px}
@@ -136,39 +162,37 @@ dialog .text-link {margin-top: 15px}
   .brand svg {width: 30px; height: 30px}
   nav .primary {font-size: 14px; padding: 7px 14px}
   nav .icon {display: none}
-  .hero {padding-top: 28px; gap: 44px}
-  .intro > p:first-of-type {margin: 18px 0; line-height: 1.7}
-  .pick {margin-bottom: 8px}
-  .choices {justify-content: space-between}
-  .choices button {padding: 8px 10px; font-size: 14px; flex-grow: 1; gap: 6px}
-  .choices .icon {width: 17px}
-  .paper {padding-block: 26px 20px}
-  .paper h2 {font-size: 22px; margin: 10px 0 14px}
-  .when, .note-label {font-size: 14px}
-  .note-label {padding-top: 14px}
-  .answer {margin-bottom: 12px}
-  .messages li, .ask {padding-left: 35px}
-  .messages li::before, .ask::before {width: 26px; height: 26px; top: 2px}
-  .messages li::after {left: 12px}
-  h3 {font-size: 16px}
-  .messages p, .ask p:first-of-type, .entry {padding: 13px 15px}
-  .entry {margin-left: 0}
-  .actions {margin-left: 0; gap: 16px; flex-wrap: wrap}
-  .actions + p {padding-left: 0}
-  .entry-title {font-size: 14px; flex-wrap: wrap; justify-content: start; gap: 4px}
-  .actions .primary {font-size: 14px; padding: 10px 16px}
-  .actions .text-link {font-size: 14px}
+  h2 {font-size: clamp(23px, 6.1vw, 28px)}
+  .hero {padding: 32px 0 42px; gap: 50px}
+  .intro p {margin: 19px 0; line-height: 1.7}
+  .intro .primary {font-size: 15px; padding: 10px 18px}
+  .board {font-size: clamp(14px, 4.15vw, 17px)}
+  .date, .text-link {font-size: 14px}
+  .slip, .discovery {width: 88%; padding: 15px 4.5%}
+  .today {margin-left: 6%}
+  .today .sketch {width: 18%; top: 23%; right: 4%}
+  .thread {width: 12%}
+  .sketch {top: -18px}
+  .board .date {margin-bottom: 5px}
+  .discovery p:last-child {font-size: 21px}
+  .message {padding: 20px 5%}
+  blockquote {padding: 14px}
+  .switch {gap: 6px}
+  .switch button {padding: 6px 12px; font-size: 14px}
+  .message h3, .compare h3 {font-size: 17px}
+  h3 span {width: 24px; height: 24px; font-size: 13px; margin-right: 6px}
+  .linked h3 {font-size: 23px}
+  aside {text-align: left; margin-top: 34px}
   footer {font-size: 12px}
   dialog {padding: 20px}
 }
 @media (max-width: 365px) {
-  .choices .icon {display: none}
   .brand {font-size: 16px}
   header {gap: 5px}
-  .paper h2 {font-size: 20px}
-  .sketch {width: 29%; top: -31px}
+  .switch button {font-size: 13px}
+  .search-trail {gap: 5px; font-size: 13px}
 }
 @media (prefers-reduced-motion: reduce) {
   html {scroll-behavior: auto}
-  button, a {transition: none}
+  .heard, .missed {transition: none}
 }
