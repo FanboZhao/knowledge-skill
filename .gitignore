@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+# 私人试用数据不随 Skill 发布
+/MyKnowledge/
+/.knowledge/
+/Entries/
+/Knowledge/
+/Home.md
+/Maps/
+/Sources/
