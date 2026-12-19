@@ -1,151 +1,147 @@
-<p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Knowledge Skill for Codex" />
-</p>
+<div align="center">
+  <img src="skills/knowledge/assets/knowledge.svg" width="76" alt="三页叠放的笔记">
+  <h1>Knowledge Skill · 个人知识库</h1>
+  <p>在 Codex 里说「<code>$knowledge</code> 帮我记下来」，它会保留你的原话，找出新知识和旧笔记之间的联系。</p>
+  <p><a href="https://zhaofanbo.com/knowledge-skill/#story"><strong>在线演示 ↗</strong></a> · <a href="#安装">安装</a> · <a href="#试一试">试一试</a> · <a href="examples/Home.md">示例知识库</a> · <a href="#接入-obsidian">接入 Obsidian</a></p>
+  <p><sub>在线演示无需安装。日常聊天不会自动入库，笔记以 Markdown 文件保存在你的电脑上。</sub></p>
+</div>
 
-**Knowledge Skill 是一款个人知识库技能，让 Codex 保留你指定的原话，主动发现新知识与旧笔记的联系。**
+[![上个月的读书打卡复盘和今天记下的幸存者偏差连在了一起。你只问了坚持到最后的 20 人，恰好漏掉了想了解的 80 人。](assets/trace.svg)](https://zhaofanbo.com/knowledge-skill/#story)
 
-[看互动演示 ↗](https://zhaofanbo.com/knowledge-skill/)　·　[安装](#安装)　·　[试一试](#试一试)　·　[接入 Obsidian](#接入-obsidian)
+## 只提了「幸存者偏差」，怎么找到了读书打卡？
 
-[![你今天只提到幸存者偏差。Agent 找到上个月的读书打卡复盘，发现你只问了坚持到最后的 20 人，恰好漏掉了最想了解的 80 人。](assets/trace.svg)](https://zhaofanbo.com/knowledge-skill/#story)
+和 AI 聊完，你只记下了[一句话](examples/Entries/E0004.md)。
 
-## 你没提读书打卡，Agent 怎么找到了这条笔记？
+> 我理解的幸存者偏差，就是只看到了留下来的人，忽略了那些离开的人。
 
-上个月，你在[读书打卡复盘](examples/Entries/E0003.md)里留了个问题。100 人报名，你只问了坚持到最后的 20 人，他们都说活动挺好。**那 80 人为什么退出了？**
+1. **找回旧问题。** 搜「幸存者偏差」没有结果。Codex 把「离开」换成「退出」再查，翻到了你上个月写的那条[读书打卡记录](examples/Entries/E0003.md)。
+2. **看看漏了谁。** 打开[互动演示](https://zhaofanbo.com/knowledge-skill/#story)，切换「问过的 20 人」和「没问的 80 人」。100 人报名，所有好评都来自坚持到最后的 20 人。这些好评解释不了另外 80 人为什么退出。
+3. **顺着链接读回去。** 打开[幸存者偏差](examples/Knowledge/K0003-幸存者偏差.md)，点「Agent 关联」里的[读书打卡复盘](examples/Knowledge/K0002-读书打卡.md)。两页都写了关联的理由，旧笔记里还多了一条回访建议。
 
-今天，你和 AI 聊到幸存者偏差。在另一个对话里，你发了这条消息。
-
-```text
-$knowledge 记下这句话。翻翻以前的笔记，如果它能解释哪个旧问题，就把两页连起来，写清原因。
-我理解的幸存者偏差，就是只看到了留下来的人，忽略了那些离开的人。
-```
-
-**你没有指定要关联哪一页。** 这次，Agent 搜“幸存者偏差”没找到旧笔记。它把你说的“离开”换成“退出”再查，找到了上个月的复盘。
-
-> 你最想了解的 80 人，恰好一个都没问到。留下来的 20 人给了好评，依然无法解释其他人为什么退出。
-
-Agent 保留了[今天的原话](examples/Entries/E0004.md)，并让两页笔记互相链接。
-
-| 实际生成的笔记 | Agent 写下的联系 |
-| --- | --- |
-| [更新 · 读书打卡复盘](examples/Knowledge/K0002-读书打卡.md) | 用「幸存者偏差」解释反馈漏掉了谁。退出原因仍然未知。 |
-| [新建 · 幸存者偏差](examples/Knowledge/K0003-幸存者偏差.md) | 用你办过的读书活动举例，链接回当时的问题。 |
-
-Agent 的建议会单独列出。比如下次可以问中途退出的人，“你是从哪天开始没再打卡的？当时发生了什么？”
+> 你是从哪天开始没再打卡的？当时发生了什么？
 
 ## 安装
 
-在电脑上的 Codex 里逐条发送下面两条消息。需要 macOS 或 Linux、Python 3.10+ 和本地文件访问权限。
+在本机 Codex 中依次发送下面两条消息。需要 macOS 或 Linux、Python 3.10+ 和本地文件读写权限。
 
-**1. 安装 Skill**
+**1. 安装技能**
 
 ```text
 $skill-installer 请安装下面的 Skill
 https://github.com/FanboZhao/knowledge-skill/tree/v0.2.0/skills/knowledge
 ```
 
-**2. 新开一个会话，选个私人文件夹放笔记**　可以把路径换成自己的。
+**2. 新开一个会话，选个地方放笔记**　可以把路径换成自己的私人目录。
 
 ```text
 $knowledge 在 ~/Documents/MyKnowledge 创建个人知识库，并设为跨项目默认库。
 ```
 
+打开 Codex 返回的文件夹，里面的 `Home.md` 就是知识库首页。
+
 ## 试一试
 
-和 AI 聊完或读完论文，用自己的话说说你刚弄懂了什么，再发这条消息。
+读完一篇论文，或者刚和 AI 聊明白一个问题，先用自己的话写一段理解，再发这条消息。
 
 ```text
-$knowledge 把我上一段话记下来。翻翻以前的笔记，如果它能解释哪个旧问题，就把两页连起来，写清原因。
+$knowledge 记下我上一段话，找找相关的旧笔记。
+如果有联系，请把两页连起来，写清原因。
 ```
 
-**只有你明确要求时才会写入。** 普通聊天不会自动入库。只说“帮我记下”也可以，但 Agent 可能漏掉措辞不同的旧笔记。想找关联时，建议加上“翻翻以前的笔记”。
+新库里还没有旧笔记也没关系，可以先记下一个没想通的问题。
 
 <details>
-<summary><strong>新库还没有笔记？用两次对话试出上面的效果</strong></summary>
+<summary><strong>用两次对话试一遍读书打卡的例子</strong></summary>
 
-在测试库里先发第一条消息，等保存完成后另开一次对话，再发第二条。下面是虚构示例，两条都会写入当前选定的库。
+建议在测试库里试。下面的虚构示例会写入当前知识库。
+
+**第一次对话，留一个问题。**
 
 ```text
 $knowledge 帮我记下这次经历。
-我组织了一次读书打卡，100 人报名，20 人坚持到了最后。我只问了这 20 人，他们都说活动挺好。那 80 人为什么退出了？
+我组织了一次读书打卡，100 人报名，20 人坚持到了最后。
+我只问了这 20 人，他们都说活动挺好。那 80 人为什么退出了？
 ```
 
+**保存后另开一次对话，只说新概念。**
+
 ```text
-$knowledge 记下这句话。翻翻以前的笔记，如果它能解释哪个旧问题，就把两页连起来，写清原因。
+$knowledge 记下这句话。翻翻以前的笔记，如果有联系就把两页连起来，写清原因。
 我理解的幸存者偏差，就是只看到了留下来的人，忽略了那些离开的人。
 ```
 
-点开 Codex 返回的两个主题，查看它为什么把两页连起来。也可以直接翻阅[公开示例](examples/Home.md)，无需安装或写入自己的库。
+如果 Codex 没找到旧笔记，试着提醒它用「退出」再查一次。
 
 </details>
 
-| 还想做什么 | 发给 Codex 的消息 |
+| 想做什么 | 可以这样问 Codex |
 | --- | --- |
-| 先看关联 | `$knowledge 我上一段话和以前哪些笔记有关？说明理由，先别保存。` |
-| 只存原话 | `$knowledge 只保存我上一段的原话，不做整理。` |
-| 回顾变化 | `$knowledge 我对这件事的理解后来变了吗？找出当时的原话。` |
-| 检查矛盾 | `$knowledge 哪些笔记前后矛盾？先别改。` |
-| 确认位置 | `$knowledge 我现在用的是哪个知识库？给我完整路径。` |
+| 先看看，不保存 | `$knowledge 我刚才的理解和以前哪些笔记有关？先别写入。` |
+| 只留原话 | `$knowledge 只保存我上一段的原话，不做整理。` |
+| 找回当时的想法 | `$knowledge 我当时怎么看读书打卡的反馈？找出我的原话。` |
+| 回顾理解的变化 | `$knowledge 我对这件事的理解变过吗？对照一下前后的原话。` |
 
 ## 接入 Obsidian
 
-在 Obsidian 里选择 **管理仓库 → 打开本地仓库**，选中包含 `Home.md` 的 `MyKnowledge` 文件夹。Codex 和 Obsidian 共用同一组文件，无需导入或插件。
+在 Obsidian 里选择 **管理仓库 → 打开本地仓库**，选中 `MyKnowledge`。它和 Codex 共用同一套 Markdown 文件，无需导入或安装插件。
 
-- **`Home.md`** 是首页，按问题浏览主题。
-- **`Knowledge/`** 存放当前理解、来源和演变。自己的补充写在主题页的“我的手记”下。
-- **`Entries/`** 保留每次原话、当次整理和更正依据。请保留文件名与管理标记。
+| 想看什么 | 在示例库里打开 |
+| --- | --- |
+| 有哪些主题 | [Home.md](examples/Home.md) |
+| 现在怎么理解，和哪些笔记有关 | [Knowledge / 读书打卡复盘](examples/Knowledge/K0002-读书打卡.md) |
+| 当时是怎么说的 | [Entries / 那 80 人为什么退出了？](examples/Entries/E0003.md) |
+| 后来为什么改了主意 | [Knowledge / 一次从猜测到更正的记录](examples/Knowledge/K0001-室外泛化.md) |
+
+想自己补两句，可以写在主题页底部的「我的手记」里。Codex 更新主题时会保留这一段。
 
 ## 常见问题
 
 <details>
 <summary><strong>换个项目后，为什么能找到笔记却不能写入？</strong></summary>
 
-你已经告诉 Codex 笔记放在哪儿，但新项目可能还没有修改这个文件夹的权限。在 Codex 项目里添加知识库文件夹，或在启动 CLI 时使用下面的命令，路径改为自己的库。
+设置默认库只告诉 Codex 笔记在哪儿。要让新项目能写入，在本地项目菜单中选择「编辑项目 → 添加文件夹」，添加你的 `MyKnowledge`。
+
+如果使用命令行，可以这样启动 Codex，路径换成自己的库。
 
 ```sh
 codex --add-dir "$HOME/Documents/MyKnowledge"
 ```
 
-普通网页聊天无法仅凭这个 Skill 直接访问本机目录。
+普通网页聊天无法仅凭这个技能访问本机目录。
 
 </details>
 
 <details>
-<summary><strong>已有知识库，怎样绑定、临时切换或解绑？</strong></summary>
+<summary><strong>已经有笔记了，怎么接着用？</strong></summary>
 
-如果你已经用这个技能建过知识库，可以直接指定原来的文件夹。普通 Markdown 文件夹建议先在独立子目录建库，现有笔记不会自动导入。
+用这个技能建过库，直接绑定原目录就行。从 v0.1.0 升级也无需迁移笔记。移动文件夹后，按新路径重新绑定。已有的普通 Markdown 笔记不会自动导入。
 
 | 操作 | 发给 Codex 的消息 |
 | --- | --- |
+| 确认位置 | `$knowledge 我现在用的是哪个知识库？给我完整路径。` |
 | 绑定已有库 | `$knowledge 把已有的 ~/Documents/MyKnowledge 设为默认知识库。` |
-| 这次用其他库 | `$knowledge 这次只查 ./LabNotes，不改变默认库。` |
+| 临时切换 | `$knowledge 这次只查 ./LabNotes，不改变默认库。` |
 | 解除绑定 | `$knowledge 解除默认库绑定，保留所有笔记。` |
 
-本次指定的目录优先，其次是用户默认库。未设置默认库时才使用当前目录及其直接子目录中唯一的库。默认路径失效或库 ID 变化时会停止操作。移动库后，用新路径重新绑定。
-
 </details>
 
 <details>
-<summary><strong>原话能逐字核对吗？哪些内容会离开电脑？</strong></summary>
+<summary><strong>原话能逐字核对吗？笔记会上传吗？</strong></summary>
 
-聊天原话由模型转录，标为 `transcribed`，无法独立核对。需要逐字核对时，指定完整的 UTF-8 纯文本文件，脚本会直接读取并回读验证，标为 `direct`。
+聊天里的原话由模型转录。需要逐字核对时，请把选中的内容单独存成 UTF-8 纯文本文件，让 Codex 用技能直接读取并核对。
 
-脚本不上传笔记。Agent 读取的内容可能进入模型上下文。请将个人库放在私人目录，检查 Git 跟踪和备份设置。
+脚本不上传笔记。Codex 读到的内容可能进入模型上下文。建议把私人知识库放在公开代码仓库之外。
 
 </details>
 
-<details>
-<summary><strong>只想在一个项目试用，或从 v0.1.0 升级？</strong></summary>
+## 参与开发
 
-克隆仓库，在 Codex 中打开该项目。项目已包含 `.agents/skills/knowledge` 入口。可直接要求 `$knowledge 在当前项目下创建 MyKnowledge`，不用设置跨项目默认库。
+用 Codex 打开克隆的仓库即可试用 `$knowledge`。脚本只依赖 Python 标准库，测试使用独立临时目录。
 
 ```sh
 git clone https://github.com/FanboZhao/knowledge-skill.git
+cd knowledge-skill
+python3 -B -m unittest discover -s tests -v
 ```
 
-v0.1.0 用户可更新原安装后绑定原目录，无需迁移笔记。开发者可在仓库根目录执行 `python3 -B -m unittest discover -s tests -v` 运行隔离测试。
-
-</details>
-
----
-
-[版本说明](https://github.com/FanboZhao/knowledge-skill/releases/tag/v0.2.0) · [设计与示例](DESIGN.md) · [Skill 规则](skills/knowledge/SKILL.md) · [命令与故障恢复](skills/knowledge/references/operations.md) · [MIT 许可证](LICENSE)
+[设计与示例](DESIGN.md) · [Skill 规则](skills/knowledge/SKILL.md) · [命令与故障恢复](skills/knowledge/references/operations.md) · [版本说明](https://github.com/FanboZhao/knowledge-skill/releases/tag/v0.2.0) · [MIT 许可](LICENSE)
